@@ -112,7 +112,6 @@ html {
   font-family: var(--font-sans);
   background-color: var(--bg-paper);
   color: var(--ink-primary);
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -673,7 +672,8 @@ body {
     max-width: none;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    will-change: transform, opacity, filter;
+    will-change: transform;
+    transition: none;
   }
 }
 
@@ -930,8 +930,7 @@ html.reduce-motion * {
 .spiral-card-img,
 .archive-cover-img,
 .footer-strip img {
-  filter: var(--media-tone-filter);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-frame-part {

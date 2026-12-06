@@ -449,31 +449,34 @@
   function setupScrollEffects() {
     if (!reducedMotion && typeof window.Lenis !== 'undefined') {
       lenisInstance = new window.Lenis({
-        duration: 1.05,
+        duration: 0.9,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
       });
 
       let velResetTimer = null;
+      let lastBoost = 1;
       lenisInstance.on('scroll', (e) => {
         if (hasScrollTrigger) window.ScrollTrigger.update();
 
-        // Velocity-reactive marquee speed boost
+        // Velocity-reactive marquee speed boost (quantized direct update without per-frame tween churn)
         if (hasGSAP && marqueeTweens.length) {
           const boost = Math.min(2.6, 1 + Math.abs(e.velocity || 0) * 0.045);
-          marqueeTweens.forEach((tw) => {
-            if (!tw.paused()) {
-              window.gsap.to(tw, { timeScale: boost, duration: 0.25, overwrite: 'auto' });
-            }
-          });
+          if (Math.abs(boost - lastBoost) > 0.08) {
+            lastBoost = boost;
+            marqueeTweens.forEach((tw) => {
+              if (!tw.paused()) tw.timeScale(boost);
+            });
+          }
           clearTimeout(velResetTimer);
           velResetTimer = setTimeout(() => {
+            lastBoost = 1;
             marqueeTweens.forEach((tw) => {
               if (!tw.paused()) {
-                window.gsap.to(tw, { timeScale: 1, duration: 0.7, ease: 'power2.out', overwrite: 'auto' });
+                window.gsap.to(tw, { timeScale: 1, duration: 0.55, ease: 'power2.out', overwrite: 'auto' });
               }
             });
-          }, 140);
+          }, 160);
         }
       });
 
@@ -745,8 +748,45 @@
       });
     }
 
+    let isStageVisible = false;
+    let rafId = null;
+    const lastOps = new Array(cards.length).fill('');
+
+    function startTick() {
+      if (rafId === null && isDesktop3D && isStageVisible) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function stopTick() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    const latestSection = document.getElementById('latest') || stage;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isStageVisible = Boolean(entry && entry.isIntersecting);
+          if (isStageVisible) startTick();
+          else stopTick();
+        },
+        { rootMargin: '200px 0px' }
+      );
+      io.observe(latestSection);
+    } else {
+      isStageVisible = true;
+    }
+
     layoutSpiral();
-    window.addEventListener('resize', layoutSpiral);
+    window.addEventListener('resize', () => {
+      layoutSpiral();
+      if (isDesktop3D && isStageVisible) startTick();
+      else if (!isDesktop3D) stopTick();
+    });
     stage.addEventListener('dragstart', (e) => e.preventDefault());
 
     // Drag with GSAP Observer (smooth pointer + touch + inertia) or Pointer fallback
@@ -761,6 +801,7 @@
           isDragging = true;
           dragDistance = 0;
           stage.classList.add('is-dragging');
+          startTick();
         },
         onDrag: (self) => {
           if (!isDesktop3D || !isDragging) return;
@@ -768,6 +809,7 @@
           dragDistance += Math.abs(dx);
           velocity = dx * 0.28;
           targetRotY += velocity;
+          startTick();
         },
         onRelease: () => {
           if (!isDragging) return;
@@ -786,6 +828,7 @@
         lastX = e.clientX;
         dragDistance = 0;
         stage.classList.add('is-dragging');
+        startTick();
       });
       window.addEventListener('pointermove', (e) => {
         if (!isDragging || !isDesktop3D) return;
@@ -817,18 +860,19 @@
           prevProgress = self.progress;
           if (!isDesktop3D || reducedMotion || isDragging) return;
           targetRotY -= delta * 240;
+          startTick();
         },
       });
     }
 
     // Keyboard & button spin
     stage.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') targetRotY += 360 / COLS;
-      if (e.key === 'ArrowRight') targetRotY -= 360 / COLS;
+      if (e.key === 'ArrowLeft') { targetRotY += 360 / COLS; startTick(); }
+      if (e.key === 'ArrowRight') { targetRotY -= 360 / COLS; startTick(); }
     });
 
-    if (prevBtn) prevBtn.addEventListener('click', () => { targetRotY += 360 / COLS; });
-    if (nextBtn) nextBtn.addEventListener('click', () => { targetRotY -= 360 / COLS; });
+    if (prevBtn) prevBtn.addEventListener('click', () => { targetRotY += 360 / COLS; startTick(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { targetRotY -= 360 / COLS; startTick(); });
 
     // Card click opens modal (only if not dragged)
     cards.forEach((card) => {
@@ -840,38 +884,49 @@
     });
 
     function tick() {
-      if (isDesktop3D) {
-        if (!isDragging) {
-          targetRotY += velocity;
-          velocity *= 0.92;
-          if (!reducedMotion) {
-            targetRotY += 0.035; // Subtle ambient idle rotation
-          }
-        }
-        currentRotY += (targetRotY - currentRotY) * 0.12;
-        drum.style.transform = `rotateY(${currentRotY.toFixed(3)}deg)`;
+      if (!isDesktop3D || !isStageVisible) {
+        rafId = null;
+        return;
+      }
 
-        // Cylindrical depth shading for cards along the curved edges
-        for (let i = 0; i < cards.length; i++) {
-          const card = cards[i];
-          if (card.classList.contains('is-dimmed')) {
-            card.style.opacity = '';
-            card.style.filter = '';
-            continue;
-          }
-          const col = i % COLS;
-          const worldDeg = ((360 / COLS) * col + currentRotY) % 360;
-          const rad = (worldDeg * Math.PI) / 180;
-          const facing = Math.max(0, Math.cos(rad)); // 1 = front center, 0 = side edge
-          const opacity = 0.68 + 0.32 * facing;
-          const brightness = 0.84 + 0.16 * facing;
-          card.style.opacity = opacity.toFixed(3);
-          card.style.filter = `brightness(${brightness.toFixed(3)})`;
+      if (!isDragging) {
+        targetRotY += velocity;
+        velocity *= 0.92;
+        if (!reducedMotion) {
+          targetRotY += 0.035; // Subtle ambient idle rotation
         }
       }
-      requestAnimationFrame(tick);
+      currentRotY += (targetRotY - currentRotY) * 0.12;
+      drum.style.transform = `rotateY(${currentRotY.toFixed(3)}deg)`;
+
+      // Cylindrical depth opacity without per-frame CSS filter thrashing
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        if (card.classList.contains('is-dimmed')) {
+          if (lastOps[i] !== '') {
+            lastOps[i] = '';
+            card.style.opacity = '';
+          }
+          continue;
+        }
+        const col = i % COLS;
+        const worldDeg = ((360 / COLS) * col + currentRotY) % 360;
+        const rad = (worldDeg * Math.PI) / 180;
+        const facing = Math.max(0, Math.cos(rad)); // 1 = front center, 0 = side edge
+        const opStr = (0.68 + 0.32 * facing).toFixed(2);
+        if (lastOps[i] !== opStr) {
+          lastOps[i] = opStr;
+          card.style.opacity = opStr;
+        }
+      }
+
+      if (reducedMotion && !isDragging && Math.abs(velocity) < 0.01 && Math.abs(targetRotY - currentRotY) < 0.01) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    if (isDesktop3D && isStageVisible) startTick();
   }
 
   /* ------------------------------------------------------------------------
@@ -962,9 +1017,17 @@
     let lastX = 0;
     let targetScroll = track.scrollLeft;
     let currentScroll = track.scrollLeft;
+    let maxScroll = 0;
     let scrollVel = 0;
     let moved = 0;
     let suppressCardClickUntil = 0;
+    let archiveRafId = null;
+
+    function ensureArchiveLoop() {
+      if (archiveRafId === null) {
+        archiveRafId = requestAnimationFrame(animateArchiveScroll);
+      }
+    }
 
     track.addEventListener('dragstart', (e) => e.preventDefault());
 
@@ -975,10 +1038,12 @@
       lastX = e.clientX;
       targetScroll = track.scrollLeft;
       currentScroll = track.scrollLeft;
+      maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       scrollVel = 0;
       moved = 0;
       track.classList.add('is-dragging');
       if (cursor) cursor.classList.add('is-pressed');
+      ensureArchiveLoop();
     });
 
     window.addEventListener('pointermove', (e) => {
@@ -987,7 +1052,7 @@
       lastX = e.clientX;
       moved = Math.max(moved, Math.abs(e.clientX - startX));
       scrollVel = -dx;
-      targetScroll = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, targetScroll - dx));
+      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll - dx));
     });
 
     window.addEventListener('pointerup', () => {
@@ -999,7 +1064,6 @@
     });
 
     function animateArchiveScroll() {
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       if (isDown) {
         currentScroll += (targetScroll - currentScroll) * 0.35;
         track.scrollLeft = currentScroll;
@@ -1009,8 +1073,9 @@
         currentScroll += (targetScroll - currentScroll) * 0.25;
         track.scrollLeft = currentScroll;
       } else {
-        targetScroll = track.scrollLeft;
-        currentScroll = track.scrollLeft;
+        if (track.style.transform) track.style.transform = '';
+        archiveRafId = null;
+        return;
       }
 
       // Subtle kinetic skew during fast horizontal drag
@@ -1021,9 +1086,8 @@
         track.style.transform = '';
       }
 
-      requestAnimationFrame(animateArchiveScroll);
+      archiveRafId = requestAnimationFrame(animateArchiveScroll);
     }
-    requestAnimationFrame(animateArchiveScroll);
 
     track.querySelectorAll('.archive-card').forEach((card) => {
       card.addEventListener('click', () => {
