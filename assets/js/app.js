@@ -110,7 +110,7 @@
         <div class="lg:col-span-7">
           <button type="button" data-story-id="${escapeHtml(lead.id)}" class="js-lead-photo-reveal block w-full h-full overflow-hidden rounded-xl border border-[var(--border-subtle)] cursor-pointer group" aria-label="Mở ${escapeHtml(lead.title)}">
             <img src="${escapeHtml(lead.image)}" alt="${escapeHtml(lead.imageAlt)}"
-                 class="story-media-img w-full aspect-video object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out" loading="lazy" />
+                 class="story-media-img w-full aspect-video object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out" loading="lazy" decoding="async" />
           </button>
         </div>
       </div>
@@ -128,7 +128,7 @@
             <span class="font-mono-tech text-xs lg:text-sm text-[var(--ink-muted)]">${escapeHtml(s.readTimeLower)}</span>
           </div>
           <button type="button" data-story-id="${escapeHtml(s.id)}" class="block w-full max-w-[340px] lg:max-w-none aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-subtle)] cursor-pointer group">
-            <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.imageAlt)}" class="story-media-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.imageAlt)}" class="story-media-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
           </button>
         </div>
 
@@ -200,7 +200,7 @@
                  data-topic="${escapeHtml(card.topic)}"
                  role="button" tabindex="0" aria-label="${escapeHtml(card.title)} — ${escapeHtml(card.topic)}">
           <div class="spiral-card-inner bg-[var(--bg-stone)] border border-[var(--border-subtle)]">
-            <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.title)}" class="spiral-card-img w-full h-full object-cover pointer-events-none" loading="lazy" />
+            <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.title)}" class="spiral-card-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
             <span class="absolute top-3 left-3 px-2 py-0.5 rounded-[3px] font-mono-tech text-[10px] tracking-[0.08em] uppercase shadow-sm"
                   style="background-color: ${escapeHtml(badgeBg)}; color: ${escapeHtml(badgeTextColor)};">
               ${escapeHtml(card.topic)}
@@ -232,7 +232,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 flex-1 min-h-0">
           <div class="sm:col-span-6 relative rounded-lg overflow-hidden min-h-[210px] bg-[var(--theme-dark)] border border-[var(--border-subtle)]">
-            <img src="${escapeHtml(issue.image)}" alt="${escapeHtml(issue.title)}" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" />
+            <img src="${escapeHtml(issue.image)}" alt="${escapeHtml(issue.title)}" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
             <div class="archive-bar-dark pointer-events-none absolute inset-x-3 bottom-7 h-5 lg:h-7 bg-[var(--theme-dark)] rounded-sm"></div>
             <div class="archive-bar-accent pointer-events-none absolute left-3 right-7 bottom-3 h-4 lg:h-6 rounded-sm" style="background-color: ${escapeHtml(issue.accentColor)};"></div>
           </div>
@@ -240,7 +240,7 @@
           <div class="sm:col-span-6 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
               ${issue.coverSecondary ? `<div class="rounded-md overflow-hidden aspect-[16/9] border border-[var(--border-subtle)] bg-[var(--bg-stone)]">
-                <img src="${escapeHtml(issue.coverSecondary)}" alt="${escapeHtml(issue.title)} preview" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" />
+                <img src="${escapeHtml(issue.coverSecondary)}" alt="${escapeHtml(issue.title)} preview" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
               </div>` : ''}
               <p class="text-[13px] lg:text-sm leading-relaxed text-[var(--ink-body)]">${escapeHtml(issue.summary)}</p>
               <ul class="space-y-1 text-xs text-[var(--ink-muted)]">
@@ -280,7 +280,7 @@
         }
         return `
         <button type="button" data-strip-idx="${idx}" class="aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--bg-stone)] cursor-pointer group p-0 border-0 text-left" aria-label="Preview ${escapeHtml(tile.alt)}">
-          <img src="${escapeHtml(tile.image)}" alt="${escapeHtml(tile.alt)}" class="w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <img src="${escapeHtml(tile.image)}" alt="${escapeHtml(tile.alt)}" class="w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
         </button>`;
       })
       .join('');
@@ -321,15 +321,20 @@
     const barEl = document.getElementById('preloader-bar');
     if (!preloader || !countEl || !barEl) return;
 
+    let introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem('portfolio_intro_seen') === '1';
+    } catch (e) {}
+
     let completed = false;
     const hardTimeout = setTimeout(() => {
       if (!completed) {
         completed = true;
         forceHeroVisible();
       }
-    }, 2800);
+    }, 1500);
 
-    if (reducedMotion || !hasGSAP) {
+    if (introSeen || reducedMotion || !hasGSAP) {
       completed = true;
       clearTimeout(hardTimeout);
       forceHeroVisible();
@@ -359,6 +364,9 @@
         completed = true;
         clearTimeout(hardTimeout);
         preloader.classList.add('is-done');
+        try {
+          sessionStorage.setItem('portfolio_intro_seen', '1');
+        } catch (e) {}
         if (hasScrollTrigger) window.ScrollTrigger.refresh();
       },
     });
@@ -366,7 +374,7 @@
     // 1. Preloader 00 -> 100 + tri-color progress bar
     tl.to(countState, {
       val: 100,
-      duration: 0.78,
+      duration: 0.35,
       ease: 'power2.inOut',
       onUpdate: () => {
         const v = Math.round(countState.val);
@@ -374,29 +382,35 @@
         barEl.style.transform = `scaleX(${Math.max(0.05, v / 100)})`;
       },
     })
-      // 2. Bar collapses downward & number drops away (matches frames 03-04)
+      // 2. Bar collapses downward & number drops away
       .set(barEl, { transformOrigin: 'bottom center' })
-      .to(barEl, { scaleY: 0, duration: 0.36, ease: 'expo.inOut' }, '+=0.06')
-      .to(countEl, { y: 36, opacity: 0, duration: 0.3, ease: 'power2.in' }, '<')
-      .to(preloader, { opacity: 0, duration: 0.28, ease: 'power2.out' }, '-=0.1')
-      // 3. Vermilion Header wipes left-to-right + Hero Display slides out of line mask
-      .to('#header-nav', { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'expo.out' }, '-=0.18')
-      .to('#hero-eyebrow', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '-=0.35')
-      .to('.hero-reveal', { yPercent: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' }, '-=0.35')
-      .to('#hero-cta-link', { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' }, '-=0.4')
+      .to(barEl, { scaleY: 0, duration: 0.18, ease: 'expo.inOut' }, '+=0.03')
+      .to(countEl, { y: 36, opacity: 0, duration: 0.16, ease: 'power2.in' }, '<')
+      .to(preloader, { opacity: 0, duration: 0.16, ease: 'power2.out' }, '-=0.06')
+      .add(() => {
+        preloader.classList.add('is-done');
+        try {
+          sessionStorage.setItem('portfolio_intro_seen', '1');
+        } catch (e) {}
+      })
+      // 3. Header wipes left-to-right + Hero Display slides out of line mask
+      .to('#header-nav', { clipPath: 'inset(0 0% 0 0)', duration: 0.4, ease: 'expo.out' }, '-=0.12')
+      .to('#hero-eyebrow', { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' }, '-=0.25')
+      .to('.hero-reveal', { yPercent: 0, duration: 0.48, stagger: 0.06, ease: 'power3.out' }, '-=0.25')
+      .to('#hero-cta-link', { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out' }, '-=0.28')
       // 4. Right Photo Curtain Wipe + Subtle Zoom Out
-      .to('#hero-photo-reveal', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'expo.inOut' }, '-=0.58')
-      .to('#hero-photo-img', { scale: 1, duration: 0.9, ease: 'power3.out' }, '<')
-      // 5. Pink Graphic Overlay Frame Draws Piece by Piece (matches frames 08-12)
-      .to('.hero-frame-top', { scaleX: 1, duration: 0.36, ease: 'power3.out' }, '-=0.45')
-      .to('.hero-frame-notch-tl, .hero-frame-corner-tr', { scale: 1, duration: 0.3, ease: 'power3.out' }, '-=0.22')
-      .to('.hero-frame-left, .hero-frame-right', { scaleY: 1, duration: 0.42, stagger: 0.06, ease: 'power3.out' }, '-=0.25')
-      .to('.hero-frame-bottom', { scaleX: 1, duration: 0.36, ease: 'power3.out' }, '-=0.24')
-      .to('.hero-frame-notch-br, .hero-frame-corner-bl', { scale: 1, duration: 0.3, ease: 'power3.out' }, '-=0.2')
-      .to('#hero-cta-corner', { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.15')
+      .to('#hero-photo-reveal', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'expo.inOut' }, '-=0.42')
+      .to('#hero-photo-img', { scale: 1, duration: 0.65, ease: 'power3.out' }, '<')
+      // 5. Overlay Frame Draws Piece by Piece
+      .to('.hero-frame-top', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, '-=0.32')
+      .to('.hero-frame-notch-tl, .hero-frame-corner-tr', { scale: 1, duration: 0.24, ease: 'power3.out' }, '-=0.18')
+      .to('.hero-frame-left, .hero-frame-right', { scaleY: 1, duration: 0.32, stagger: 0.05, ease: 'power3.out' }, '-=0.2')
+      .to('.hero-frame-bottom', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, '-=0.2')
+      .to('.hero-frame-notch-br, .hero-frame-corner-bl', { scale: 1, duration: 0.24, ease: 'power3.out' }, '-=0.16')
+      .to('#hero-cta-corner', { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, '-=0.12')
       // 6. Staggered TOC Rows + Drawing Lines
-      .to('#hero-toc .toc-item', { opacity: 1, y: 0, duration: 0.38, stagger: 0.08, ease: 'power2.out' }, '-=0.45')
-      .to('.toc-line', { scaleX: 1, duration: 0.55, stagger: 0.1, ease: 'power3.out' }, '-=0.35');
+      .to('#hero-toc .toc-item', { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: 'power2.out' }, '-=0.35')
+      .to('.toc-line', { scaleX: 1, duration: 0.4, stagger: 0.08, ease: 'power3.out' }, '-=0.28');
   }
 
   /* ------------------------------------------------------------------------

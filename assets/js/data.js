@@ -20,7 +20,7 @@
       period: '2026',
       periodFull: '2026',
       domain: 'Web & Giải pháp số',
-      image: 'assets/images/covers/cover-web-responsive.jpg',
+      image: 'assets/images/covers/cover-web-responsive.webp',
       summary:
         'Đảm nhiệm thiết kế và xây dựng giao diện phần mềm web tại ANSOLUTION JSC (2026), tập trung vào trải nghiệm người dùng mượt mà, dễ thao tác cho doanh nghiệp.',
       highlights: [
@@ -39,7 +39,7 @@
       period: '2025',
       periodFull: '2025',
       domain: 'Hệ thống Doanh nghiệp',
-      image: 'assets/images/covers/cover-devops-cloud.jpg',
+      image: 'assets/images/covers/cover-devops-cloud.webp',
       summary:
         'Tham gia phát triển giao diện hệ thống quy mô lớn trong năm 2025, đáp ứng yêu cầu khắt khe về tính chính xác của dữ liệu, an toàn bảo mật và khả năng mở rộng.',
       highlights: [
@@ -58,7 +58,7 @@
       period: '2024',
       periodFull: '2024',
       domain: 'Thương mại điện tử',
-      image: 'assets/images/covers/cover-ecommerce-qr.jpg',
+      image: 'assets/images/covers/cover-ecommerce-qr.webp',
       summary:
         'Phát triển giao diện website chuyên nghiệp tại SmartOSC JSC (2024), tập trung tối ưu trải nghiệm mua sắm, tốc độ tải trang và khả năng tìm kiếm trên Google (SEO).',
       highlights: [
@@ -93,7 +93,7 @@
       ],
       credits: 'Phần mềm Quản lý Khách hàng & CSKH · Chat đa kênh · Lịch hẹn & Báo cáo hiệu suất',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-zalocrm-chat.jpg',
+      image: 'assets/images/covers/cover-zalocrm-chat.webp',
       imageAlt: 'Giao diện Web đa kênh ZaloCRM quản lý tập trung chat, phân loại khách nóng và đồng bộ Zalo - Telegram',
     },
     {
@@ -118,7 +118,7 @@
       ],
       credits: 'Hệ thống Sản xuất Video Tự động · Giọng đọc AI · Phụ đề song ngữ · Xuất dự án CapCut',
       repoUrl: 'https://github.com/tuanndph33203/CapCutAPI',
-      image: 'assets/images/covers/cover-capcut-studio.jpg',
+      image: 'assets/images/covers/cover-capcut-studio.webp',
       imageAlt: 'Giao diện CapCutAPI Studio tự động hóa quy trình từ kịch bản, giọng đọc AI, OCR phụ đề đến timeline CapCut',
     },
     {
@@ -144,7 +144,7 @@
       credits: 'Phân tích xu hướng YouTube · Dịch phụ đề AI · Xây dựng phần mềm tự động theo yêu cầu',
       demoUrl: 'https://yt-trend-one.vercel.app',
       repoUrl: 'https://github.com/tuanndph33203/YT-Trend',
-      image: 'assets/images/covers/cover-ai-youtube.jpg',
+      image: 'assets/images/covers/cover-ai-youtube.webp',
       imageAlt: 'Giao diện OpenMausBot điều phối nhiều trợ lý AI song song và biểu đồ phân tích xu hướng YouTube YT-Trend',
     },
   ],
@@ -172,7 +172,7 @@
       shortDesc: 'Quản lý hàng loạt tài khoản Zalo cùng lúc',
       excerpt: 'Kết nối và quản lý hàng loạt tài khoản Zalo nhân viên trên cùng một màn hình web, giữ phiên đăng nhập ổn định và hạn chế khóa nick.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-zalocrm-chat.jpg',
+      image: 'assets/images/covers/cover-zalocrm-chat.webp',
     },
     {
       id: 'sp-2',
@@ -185,7 +185,7 @@
       shortDesc: 'Nhắn tin & gửi ảnh 2 chiều theo thời gian thực',
       excerpt: 'Chuyển tiếp tin nhắn, hình ảnh, video 2 chiều tức thì giữa Zalo và Telegram kèm bộ lọc chưa trả lời và phím tắt trả lời nhanh.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/project-zalocrm.jpg',
+      image: 'assets/images/project-zalocrm.webp',
     },
     {
       id: 'sp-3',
@@ -198,7 +198,7 @@
       shortDesc: 'Trả giá từng giây & chat hỗ trợ trực tiếp',
       excerpt: 'Nền tảng đấu giá trực tuyến cập nhật giá tức thì không cần tải lại trang, xác thực tài khoản và trò chuyện hỗ trợ trực tiếp.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-auction-realtime.jpg',
+      image: 'assets/images/covers/cover-auction-realtime.webp',
     },
     {
       id: 'sp-4',
@@ -211,7 +211,7 @@
       shortDesc: 'Quản lý kịch bản, hàng đợi & hẹn giờ đăng',
       excerpt: 'Giao diện quản lý danh sách kịch bản, theo dõi tiến độ tạo video hàng loạt, kiểm tra kết nối CapCut PC và hẹn giờ xuất bản.',
       repoUrl: 'https://github.com/tuanndph33203/CapCutAPI',
-      image: 'assets/images/covers/cover-capcut-studio.jpg',
+      image: 'assets/images/covers/cover-capcut-studio.webp',
     },
     {
       id: 'sp-5',
@@ -224,7 +224,7 @@
       shortDesc: 'Đối soát giao dịch & cập nhật đơn tức thì',
       excerpt: 'Kết nối API ngân hàng MB Bank tạo mã QR thanh toán đúng số tiền đơn hàng và tự động xác nhận trạng thái thanh toán.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-ecommerce-qr.jpg',
+      image: 'assets/images/covers/cover-ecommerce-qr.webp',
     },
     {
       id: 'sp-6',
@@ -237,7 +237,7 @@
       shortDesc: 'Nhận diện giọng nói & chữ trên video bằng AI',
       excerpt: 'AI tự nghe giọng nói hoặc quét chữ trên video gốc, dịch mượt sang tiếng Việt và căn chỉnh thời gian phụ đề chuẩn từng giây.',
       repoUrl: 'https://github.com/tuanndph33203/CapCutAPI',
-      image: 'assets/images/covers/cover-capcut-subtitles.jpg',
+      image: 'assets/images/covers/cover-capcut-subtitles.webp',
     },
     {
       id: 'sp-7',
@@ -250,7 +250,7 @@
       shortDesc: 'Chuẩn UI/UX, mượt mà trên mọi màn hình',
       excerpt: 'Hơn 3 năm xây dựng giao diện web doanh nghiệp, chuẩn hóa thành phần tái sử dụng; tốt nghiệp ĐH GTVT (UTC) GPA 3.51/4.0 · 750 TOEIC.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-web-responsive.jpg',
+      image: 'assets/images/covers/cover-web-responsive.webp',
     },
     {
       id: 'sp-8',
@@ -263,7 +263,7 @@
       shortDesc: 'Bảo vệ dữ liệu khách hàng theo từng bộ phận',
       excerpt: 'Chia quyền rõ ràng theo phòng ban trong ZaloCRM, ẩn thông tin nhạy cảm bằng mã PIN riêng tư và ghi nhật ký thao tác hệ thống.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-zalocrm-dashboard.jpg',
+      image: 'assets/images/covers/cover-zalocrm-dashboard.webp',
     },
 
     /* Hàng 2 */
@@ -278,7 +278,7 @@
       shortDesc: 'Quy trình 5 bước tự động từ chữ ra video',
       excerpt: 'Chuyển kịch bản chữ thành giọng đọc tiếng Việt tự nhiên, cân chỉnh khoảng nghỉ từng câu và đóng gói thẳng thành dự án CapCut PC.',
       repoUrl: 'https://github.com/tuanndph33203/CapCutAPI',
-      image: 'assets/images/project-capcutapi.jpg',
+      image: 'assets/images/project-capcutapi.webp',
     },
     {
       id: 'sp-10',
@@ -292,7 +292,7 @@
       excerpt: 'Nhận thiết kế Website và viết công cụ tự động hóa quy trình lặp lại trên máy tính, trình duyệt hoặc Telegram theo yêu cầu riêng.',
       demoUrl: 'https://t.me/vizitodevbot',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-automation-rpa.jpg',
+      image: 'assets/images/covers/cover-automation-rpa.webp',
     },
     {
       id: 'sp-11',
@@ -305,7 +305,7 @@
       shortDesc: 'Nhiều trợ lý AI phối hợp ngay trên máy tính',
       excerpt: 'Phần mềm chạy cục bộ cho phép nhiều trợ lý AI phối hợp tra cứu thông tin, viết nội dung và tổng hợp dữ liệu nhanh chóng.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-ai-youtube.jpg',
+      image: 'assets/images/covers/cover-ai-youtube.webp',
     },
     {
       id: 'sp-12',
@@ -319,7 +319,7 @@
       excerpt: 'Website giới thiệu dịch vụ chuyên nghiệp, hiển thị sắc nét trên điện thoại và tối ưu thứ hạng tìm kiếm Google.',
       demoUrl: 'https://vesinhankhang.vercel.app',
       repoUrl: 'https://github.com/tuanndph33203/vesinhankhang',
-      image: 'assets/images/covers/cover-web-responsive.jpg',
+      image: 'assets/images/covers/cover-web-responsive.webp',
     },
     {
       id: 'sp-13',
@@ -332,7 +332,7 @@
       shortDesc: 'Landing page & cửa hàng hiện đại, thu hút khách',
       excerpt: 'Xây dựng trang bán hàng nội thất với bố cục tinh gọn, lọc sản phẩm nhanh, giỏ hàng mượt mà trên desktop lẫn mobile.',
       repoUrl: 'https://github.com/tuanndph33203/Relay',
-      image: 'assets/images/covers/cover-ecommerce-qr.jpg',
+      image: 'assets/images/covers/cover-ecommerce-qr.webp',
     },
     {
       id: 'sp-14',
@@ -345,7 +345,7 @@
       shortDesc: 'Cảnh báo tin trễ & gợi ý lịch hẹn tự động',
       excerpt: 'Tự động phát hiện khách có nhu cầu cao, phân loại Nóng/Ấm/Lạnh, nhắc lịch hẹn gọi lại và cảnh báo tin bị bỏ quên.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-zalocrm-dashboard.jpg',
+      image: 'assets/images/covers/cover-zalocrm-dashboard.webp',
     },
     {
       id: 'sp-15',
@@ -359,7 +359,7 @@
       excerpt: 'Theo dõi chủ đề đang thịnh hành trên YouTube và dịch phụ đề tự động đa ngôn ngữ cho nhà sáng tạo nội dung.',
       demoUrl: 'https://yt-trend-one.vercel.app',
       repoUrl: 'https://github.com/tuanndph33203/YT-Trend',
-      image: 'assets/images/covers/cover-ai-youtube.jpg',
+      image: 'assets/images/covers/cover-ai-youtube.webp',
     },
     {
       id: 'sp-16',
@@ -372,7 +372,7 @@
       shortDesc: 'Kết nối Web, App di động & phần mềm ngoài',
       excerpt: 'Hệ thống máy chủ phản hồi nhanh, cung cấp cổng API có xác thực an toàn cho ứng dụng di động, Google Sheets và Webhook.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-devops-cloud.jpg',
+      image: 'assets/images/covers/cover-devops-cloud.webp',
     },
 
     /* Hàng 3 */
@@ -387,7 +387,7 @@
       shortDesc: 'Kho lưu trữ tệp tin nhanh & an toàn lâu dài',
       excerpt: 'Tự động sao lưu hình ảnh, video và tài liệu khách hàng gửi đến lên hệ thống lưu trữ đám mây ổn định, tải lại tức thì.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-devops-cloud.jpg',
+      image: 'assets/images/covers/cover-devops-cloud.webp',
     },
     {
       id: 'sp-18',
@@ -400,7 +400,7 @@
       shortDesc: 'Dùng mượt trên cả trình duyệt & smartphone',
       excerpt: 'Giao diện ZaloCRM tối ưu cảm ứng và màn hình nhỏ, cho phép cài trực tiếp lên màn hình chính điện thoại.',
       repoUrl: 'https://github.com/tuanndph33203',
-      image: 'assets/images/covers/cover-zalocrm-chat.jpg',
+      image: 'assets/images/covers/cover-zalocrm-chat.webp',
     },
     {
       id: 'sp-19',
@@ -413,7 +413,7 @@
       shortDesc: 'Đạt điểm 99 Performance · 100 SEO · SSL',
       excerpt: 'Tốt nghiệp ĐH Giao thông Vận tải (UTC) GPA 3.51/4.0, chứng chỉ Tiếng Anh 750 TOEIC & chứng chỉ bảo mật web Udemy 2025.',
       repoUrl: 'https://www.topcv.vn/xem-cv/UA1XAAFTUQQHA1VSVlUGU1JTCAgDCgEHDFVTUQ0fbf',
-      image: 'assets/images/covers/cover-web-responsive.jpg',
+      image: 'assets/images/covers/cover-web-responsive.webp',
     },
     {
       id: 'sp-20',
@@ -426,7 +426,7 @@
       shortDesc: 'Tự mở app, nạp dự án & xuất video hàng loạt',
       excerpt: 'Kết nối và kiểm tra trực tiếp cửa sổ phần mềm CapCut trên máy tính, chạy lệnh xuất video hàng loạt và tự tắt máy khi xong.',
       repoUrl: 'https://github.com/tuanndph33203/CapCutAPI',
-      image: 'assets/images/covers/cover-capcut-subtitles.jpg',
+      image: 'assets/images/covers/cover-capcut-subtitles.webp',
     },
     {
       id: 'sp-21',
@@ -439,7 +439,7 @@
       shortDesc: 'Đầy đủ giỏ hàng, thanh toán QR & quản trị',
       excerpt: 'Dẫn dắt nhóm 7 thành viên xây dựng website bán hàng nội thất hoàn chỉnh từ giao diện khách hàng đến trang quản trị.',
       repoUrl: 'https://github.com/tuanndph33203/PROJECT_NODEJS_REACTS',
-      image: 'assets/images/covers/cover-ecommerce-qr.jpg',
+      image: 'assets/images/covers/cover-ecommerce-qr.webp',
     },
     {
       id: 'sp-22',
@@ -452,7 +452,7 @@
       shortDesc: 'Gợi ý câu trả lời & kiểm tra an toàn trình duyệt',
       excerpt: 'Tích hợp nhiều mô hình AI giúp gợi ý phản hồi khách hàng thông minh kèm tiện ích trình duyệt tự động hóa kiểm tra bảo mật.',
       repoUrl: 'https://github.com/tuanndph33203/extension-check-security',
-      image: 'assets/images/covers/cover-zalocrm-chat.jpg',
+      image: 'assets/images/covers/cover-zalocrm-chat.webp',
     },
     {
       id: 'sp-23',
@@ -465,7 +465,7 @@
       shortDesc: 'Chạy đồng bộ hệ thống chỉ với một lệnh',
       excerpt: 'Đóng gói toàn bộ cơ sở dữ liệu, hàng đợi và dịch vụ web chạy ổn định, dễ bảo trì và mở rộng khi lượng người dùng tăng.',
       repoUrl: 'https://github.com/tuanndph33203/manage-project',
-      image: 'assets/images/covers/cover-devops-cloud.jpg',
+      image: 'assets/images/covers/cover-devops-cloud.webp',
     },
     {
       id: 'sp-24',
@@ -478,7 +478,7 @@
       shortDesc: 'Tổng hợp doanh số & hiệu suất đội ngũ Sale',
       excerpt: 'Lưu trữ dữ liệu khách hàng, lịch sử hội thoại và chỉ số tương tác khoa học; xuất báo cáo Excel thống kê chỉ với 1 chạm.',
       repoUrl: 'https://github.com/tuanndph33203/oracle_V526090',
-      image: 'assets/images/covers/cover-zalocrm-dashboard.jpg',
+      image: 'assets/images/covers/cover-zalocrm-dashboard.webp',
     },
   ],
 
@@ -491,8 +491,8 @@
       role: 'Sản phẩm Phần mềm — Chăm sóc Khách hàng & Đội ngũ Sale',
       techStack: 'Web App đa nền tảng · Chat thời gian thực · Cầu nối Telegram · Lưu trữ đám mây',
       accentColor: 'var(--theme-primary)',
-      image: 'assets/images/covers/cover-zalocrm-chat.jpg',
-      coverSecondary: 'assets/images/covers/cover-zalocrm-dashboard.jpg',
+      image: 'assets/images/covers/cover-zalocrm-chat.webp',
+      coverSecondary: 'assets/images/covers/cover-zalocrm-dashboard.webp',
       summary:
         'Gom toàn bộ tin nhắn từ nhiều tài khoản Zalo cá nhân về một màn hình duy nhất, giúp chủ shop và doanh nghiệp kiểm soát đội Sale hiệu quả.',
       highlights: [
@@ -509,8 +509,8 @@
       role: 'Hệ thống Phần mềm — Tự động hóa Sản xuất Video',
       techStack: 'Bảng điều khiển Web · Giọng đọc AI tiếng Việt · Phụ đề song ngữ · Xuất dự án CapCut',
       accentColor: 'var(--theme-secondary)',
-      image: 'assets/images/covers/cover-capcut-studio.jpg',
-      coverSecondary: 'assets/images/covers/cover-capcut-subtitles.jpg',
+      image: 'assets/images/covers/cover-capcut-studio.webp',
+      coverSecondary: 'assets/images/covers/cover-capcut-subtitles.webp',
       summary:
         'Công cụ rút ngắn hàng giờ dựng video thủ công: tự chuyển kịch bản thành giọng đọc AI tiếng Việt, ghép cảnh, tạo phụ đề song ngữ và xuất thẳng sang CapCut PC.',
       highlights: [
@@ -527,8 +527,8 @@
       role: 'Bộ công cụ Nghiên cứu Nội dung & Tự động hóa Công việc',
       techStack: 'Trợ lý AI đa nhiệm · Phân tích xu hướng YouTube · Dịch phụ đề đa ngôn ngữ',
       accentColor: 'var(--theme-soft)',
-      image: 'assets/images/covers/cover-ai-youtube.jpg',
-      coverSecondary: 'assets/images/covers/cover-automation-rpa.jpg',
+      image: 'assets/images/covers/cover-ai-youtube.webp',
+      coverSecondary: 'assets/images/covers/cover-automation-rpa.webp',
       summary:
         'Tập hợp các công cụ thông minh giúp nhà sáng tạo nội dung bắt kịp xu hướng YouTube, dịch phụ đề nhanh và điều phối nhiều trợ lý AI cùng lúc.',
       highlights: [
@@ -546,8 +546,8 @@
       role: 'Trưởng nhóm phát triển Web (7 thành viên) & Hệ thống Thời gian thực',
       techStack: 'Website Bán hàng · Thanh toán QR Ngân hàng · Chat trực tiếp · Đấu giá trực tuyến',
       accentColor: 'var(--theme-primary)',
-      image: 'assets/images/covers/cover-ecommerce-qr.jpg',
-      coverSecondary: 'assets/images/covers/cover-auction-realtime.jpg',
+      image: 'assets/images/covers/cover-ecommerce-qr.webp',
+      coverSecondary: 'assets/images/covers/cover-auction-realtime.webp',
       summary:
         'Hai sản phẩm web hoàn chỉnh từ giao diện mua sắm, quản lý đơn hàng, thanh toán mã QR ngân hàng tự động đến đấu giá và nhắn tin trực tuyến.',
       highlights: [
@@ -564,8 +564,8 @@
       role: 'ANSOLUTION (2026) · Viettel (2025) · SmartOSC (2024) · ĐH GTVT UTC',
       techStack: '3+ Năm Phát triển Web · ĐH Giao thông Vận tải (UTC) · GPA 3.51/4.0 · 750 TOEIC',
       accentColor: 'var(--theme-secondary)',
-      image: 'assets/images/covers/cover-web-responsive.jpg',
-      coverSecondary: 'assets/images/covers/cover-devops-cloud.jpg',
+      image: 'assets/images/covers/cover-web-responsive.webp',
+      coverSecondary: 'assets/images/covers/cover-devops-cloud.webp',
       summary:
         'Hành trình làm việc thực tế qua 3 doanh nghiệp công nghệ kết hợp nền tảng học thuật vững chắc tại Đại học Giao thông Vận tải (UTC).',
       highlights: [
@@ -579,10 +579,10 @@
 
   footerTiles: [
     { type: 'brand', label: '26', sub: '@TUNAWEBDEV' },
-    { type: 'photo', image: 'assets/images/covers/cover-zalocrm-chat.jpg', alt: 'ZaloCRM — Giao diện quản lý nhiều nick Zalo tập trung' },
-    { type: 'photo', image: 'assets/images/covers/cover-capcut-studio.jpg', alt: 'CapCutAPI Studio — Quy trình làm video & phụ đề tự động' },
-    { type: 'photo', image: 'assets/images/covers/cover-ai-youtube.jpg', alt: 'Trợ lý AI OpenMausBot & Công cụ YouTube AI' },
-    { type: 'photo', image: 'assets/images/covers/cover-ecommerce-qr.jpg', alt: 'Website Thương mại điện tử & Thanh toán QR tự động' },
-    { type: 'photo', image: 'assets/images/covers/cover-devops-cloud.jpg', alt: 'Lưu trữ đám mây, bảo mật & ĐH Giao thông Vận tải (UTC)' },
+    { type: 'photo', image: 'assets/images/covers/cover-zalocrm-chat.webp', alt: 'ZaloCRM — Giao diện quản lý nhiều nick Zalo tập trung' },
+    { type: 'photo', image: 'assets/images/covers/cover-capcut-studio.webp', alt: 'CapCutAPI Studio — Quy trình làm video & phụ đề tự động' },
+    { type: 'photo', image: 'assets/images/covers/cover-ai-youtube.webp', alt: 'Trợ lý AI OpenMausBot & Công cụ YouTube AI' },
+    { type: 'photo', image: 'assets/images/covers/cover-ecommerce-qr.webp', alt: 'Website Thương mại điện tử & Thanh toán QR tự động' },
+    { type: 'photo', image: 'assets/images/covers/cover-devops-cloud.webp', alt: 'Lưu trữ đám mây, bảo mật & ĐH Giao thông Vận tải (UTC)' },
   ],
 };
