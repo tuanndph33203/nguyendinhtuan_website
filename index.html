@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Đình Tuân — Phát triển Web &amp; Giải pháp Tự động hóa | Portfolio 2026</title>
+  <meta name="description" content="Portfolio của Nguyễn Đình Tuân — Kỹ sư phát triển Website &amp; Công cụ Tự động hóa (ZaloCRM, CapCutAPI Studio, Trợ lý AI). Tốt nghiệp ĐH Giao thông Vận tải (UTC) GPA 3.51/4.0, 750 TOEIC." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('portfolio_theme');
+        if (t === 'cobalt' || t === 'executive' || t === 'editorial') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter + Be Vietnam Pro + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 Browser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Custom Design Tokens & Editorial Styles -->
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+</head>
+<body class="bg-[var(--bg-paper)] text-[var(--ink-primary)] antialiased">
+
+  <!-- ======================================================================
+       0. PRELOADER (00 -> 100 + Tri-Color Progress Bar)
+       ====================================================================== -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="flex items-start justify-between">
+      <div class="bg-[var(--theme-dark)] text-[var(--theme-dark-on)] h-[var(--header-h)] px-5 lg:px-8 flex items-center min-w-[160px] lg:w-[17.34%]">
+        <span class="text-base lg:text-lg font-medium tracking-tight">Đình Tuân</span>
+      </div>
+      <div class="p-4 lg:p-6 font-mono-tech text-[11px] lg:text-xs tracking-[0.08em] uppercase text-[var(--ink-primary)]">
+        WEB &amp; TỰ ĐỘNG HÓA · HÀ NỘI · 2026
+      </div>
+    </div>
+
+    <div>
+      <div class="px-[var(--gutter-x)] pb-4">
+        <span id="preloader-count" class="block text-[clamp(3.75rem,8vw,6.75rem)] font-medium leading-none tracking-[-0.04em] tabular-nums">
+          00
+        </span>
+      </div>
+      <div id="preloader-bar" class="preloader-bar" style="transform: scaleX(0.05);">
+        <div class="bg-[var(--theme-soft)] flex items-center px-[var(--gutter-x)]">
+          <span class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--theme-soft-on)] whitespace-nowrap">
+            ĐANG TẢI PORTFOLIO
+          </span>
+        </div>
+        <div class="bg-[var(--theme-primary)]"></div>
+        <div class="bg-[var(--theme-secondary)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN EDITORIAL FLOW
+       ====================================================================== -->
+  <main id="top">
+
+    <!-- 1 & 2. SCOPED STICKY SPLIT HEADER + HERO 50/50 -->
+    <div class="hero-sticky-scope">
+      <header id="site-header" class="site-header" role="banner">
+        <a href="#top" class="header-brand text-base lg:text-xl font-medium tracking-tight hover:text-[var(--theme-soft)] transition-colors">
+          Đình Tuân
+        </a>
+
+        <nav id="header-nav" class="header-nav" aria-label="Điều hướng chính">
+          <div class="hidden md:flex items-center gap-7 lg:gap-10 text-base lg:text-lg font-normal">
+            <a href="#stories" class="nav-link swiss-link">Dự án</a>
+            <a href="#topics" class="nav-link swiss-link">Kỹ năng</a>
+            <a href="#latest" class="nav-link swiss-link">Trưng bày</a>
+            <a href="#archive" class="nav-link swiss-link">Hồ sơ</a>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-4 ml-auto">
+            <div class="theme-pill hidden sm:inline-flex" role="group" aria-label="Chọn tông màu">
+              <button type="button" class="theme-dot-btn is-active" data-theme-pick="cobalt" title="Tông 1: Xanh Công Nghệ" aria-label="Tông 1: Xanh Công Nghệ" aria-pressed="true" style="background: linear-gradient(135deg, #1D4ED8 50%, #DBEAFE 50%);"></button>
+              <button type="button" class="theme-dot-btn" data-theme-pick="executive" title="Tông 2: Tối giản Doanh nhân" aria-label="Tông 2: Tối giản Doanh nhân" aria-pressed="false" style="background: linear-gradient(135deg, #1E293B 50%, #047857 50%);"></button>
+              <button type="button" class="theme-dot-btn" data-theme-pick="editorial" title="Tông 3: Tạp chí Trưởng thành" aria-label="Tông 3: Tạp chí Trưởng thành" aria-pressed="false" style="background: linear-gradient(135deg, #0F172A 50%, #B45309 50%);"></button>
+            </div>
+            <button id="header-subscribe-btn" type="button" class="subscribe-plus text-xs sm:text-sm lg:text-lg font-normal inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap">
+              <span class="nav-link">Liên hệ</span>
+              <span class="plus-glyph inline-block transition-transform duration-300" aria-hidden="true">+</span>
+            </button>
+            <button id="mobile-menu-open" type="button" class="md:hidden font-mono-tech text-[11px] sm:text-xs tracking-[0.08em] uppercase border border-white/60 rounded-full px-2.5 sm:px-3 py-1 cursor-pointer whitespace-nowrap" aria-expanded="false" aria-controls="mobile-drawer">
+              Menu
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <section id="hero" class="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100svh-var(--header-h))]">
+        <!-- Left 50%: Editorial Typography + Staggered TOC -->
+        <div class="flex flex-col justify-between px-[var(--gutter-x)] py-6 lg:py-[clamp(1.25rem,3vh,2.5rem)] bg-[var(--bg-paper)]">
+          <div>
+            <p id="hero-eyebrow" class="font-mono-tech text-[11px] lg:text-xs tracking-[0.08em] uppercase text-[var(--ink-primary)] mb-3 lg:mb-[clamp(0.75rem,2vh,1.5rem)]">
+              WEB &amp; TỰ ĐỘNG HÓA · HÀ NỘI · 2026
+            </p>
+            <h1 class="hero-display text-[var(--ink-primary)]">
+              <span class="line-mask"><span class="hero-reveal line-inner">Đình</span></span>
+              <span class="line-mask"><span class="hero-reveal line-inner">Tuân</span></span>
+            </h1>
+            <a id="hero-cta-link" href="#stories" class="swiss-cta arrow-shift inline-flex items-center gap-2 mt-5 lg:mt-[clamp(1rem,2.4vh,2rem)] pb-1.5 border-b-2 border-[var(--ink-primary)] text-lg lg:text-xl xl:text-2xl font-normal hover:text-[var(--theme-primary-aa)] hover:border-[var(--theme-primary-aa)] transition-colors">
+              <span>Xem dự án nổi bật</span>
+              <span class="arrow-right inline-block" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="mt-8 lg:mt-6">
+            <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">
+              KINH NGHIỆM CÔNG TÁC
+            </p>
+            <ul id="hero-toc" class="space-y-2 lg:space-y-2.5" aria-label="Quá trình công tác theo từng năm">
+              <!-- Populated by app.js -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right 50%: Full-bleed Photo + Graphic Overlay Frame + Scroll Watermark -->
+        <div id="hero-media-col" class="relative min-h-[58vh] lg:min-h-0 overflow-hidden bg-[var(--theme-dark)]">
+          <div id="hero-photo-reveal" class="hero-photo-reveal w-full h-full">
+            <img
+              id="hero-photo-img"
+              src="assets/images/hero-cover.jpg"
+              alt="Ảnh chân dung Nguyễn Đình Tuân"
+              class="w-full h-full object-cover object-[50%_12%] will-change-transform"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </div>
+
+          <!-- Translucent Scroll Watermark -->
+          <div id="hero-watermark" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0" aria-hidden="true">
+            <span class="text-[38vw] lg:text-[26vw] font-semibold text-white/45 leading-none select-none">T</span>
+          </div>
+
+          <!-- Geometric Overlay Frame (high-contrast tokenized) with animated edge/notch construction -->
+          <svg id="hero-pink-frame" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 947 1254" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Top bar + Top-Left Notch -->
+            <path class="hero-frame-part hero-frame-top" fill="var(--hero-frame)" d="M28,22 H919 V57 H28 Z" />
+            <path class="hero-frame-part hero-frame-notch-tl" fill="var(--hero-frame)" d="M28,56 H212 V212 H28 Z" />
+            <!-- Left & Right vertical bars (with 1px overlap to avoid subpixel seams) -->
+            <path class="hero-frame-part hero-frame-left" fill="var(--hero-frame)" d="M28,55 H61 V1199 H28 Z" />
+            <path class="hero-frame-part hero-frame-right" fill="var(--hero-frame)" d="M885,55 H919 V1199 H885 Z" />
+            <!-- Bottom bar + Bottom-Right Notch -->
+            <path class="hero-frame-part hero-frame-bottom" fill="var(--hero-frame)" d="M28,1197 H919 V1232 H28 Z" />
+            <path class="hero-frame-part hero-frame-notch-br" fill="var(--hero-frame)" d="M668,1042 H919 V1232 H668 Z" />
+            <!-- Rounded inner corner accents matching video cutout -->
+            <path class="hero-frame-part hero-frame-corner-tr" fill="var(--hero-frame)" d="M862,56 H886 V80 A24,24 0 0 0 862,56 Z" />
+            <path class="hero-frame-part hero-frame-corner-bl" fill="var(--hero-frame)" d="M60,1174 V1198 H84 A24,24 0 0 1 60,1174 Z" />
+          </svg>
+
+          <a id="hero-cta-corner" href="#stories" class="arrow-shift absolute bottom-4 right-4 text-right font-mono-tech text-[10px] lg:text-xs tracking-[0.08em] uppercase text-[var(--hero-frame-on)] leading-relaxed hover:opacity-75 transition-opacity">
+            NGUYỄN ĐÌNH TUÂN<br />XEM DỰ ÁN <span class="arrow-down inline-block">↓</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. STORIES — Editorial Header, 42/58 Lead Feature & 25/75 Swiss Hairline Grid -->
+    <section id="stories" class="px-[var(--gutter-x)] pt-16 lg:pt-24 pb-16 lg:pb-24 bg-[var(--bg-paper)]">
+      <div class="pb-8">
+        <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">SẢN PHẨM THỰC TẾ · 2024–2026</p>
+        <h2 class="text-[clamp(2.5rem,4.6vw,5.25rem)] font-normal leading-none tracking-[-0.035em] mb-6">
+          <span class="line-mask"><span class="js-line-reveal line-inner">Dự án tiêu biểu</span></span>
+        </h2>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p class="text-[clamp(1.25rem,1.9vw,2.125rem)] leading-tight tracking-[-0.02em]">
+              “Biến quy trình thủ công phức tạp — từ chăm sóc khách hàng trên Zalo đến dựng video hàng loạt — thành công cụ tự động, dễ sử dụng cho mọi người.”
+            </p>
+            <p class="text-sm text-[var(--ink-muted)] mt-2">Nguyễn Đình Tuân (22/08/2004) — Phát triển Web &amp; Phần mềm Tự động · ĐH Giao thông Vận tải (UTC) (GPA 3.51/4.0)</p>
+          </div>
+          <p class="font-mono-tech text-[11px] lg:text-xs tracking-[0.08em] uppercase text-[var(--ink-primary)] shrink-0">
+            3+ NĂM KINH NGHIỆM · 750 TOEIC · HÀ NỘI
+          </p>
+        </div>
+      </div>
+
+      <div class="hairline-x js-draw-line"></div>
+
+      <!-- Lead Project #01 -->
+      <article id="lead-story-slot" class="py-10 lg:py-14">
+        <!-- Populated by app.js -->
+      </article>
+
+      <div class="hairline-x js-draw-line"></div>
+
+      <!-- Projects #02 & #03 Table Rows -->
+      <div id="stories-table-slot">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- 4. MARQUEE TICKER #1 (Soft Theme Surface) -->
+    <div id="marquee-pink" class="marquee-band marquee-band--pink" aria-label="Thông tin chuyên môn">
+      <div class="marquee-track js-marquee-track font-mono-tech text-xs tracking-[0.1em] uppercase">
+        <span>NGUYỄN ĐÌNH TUÂN · THIẾT KẾ WEBSITE CHUYÊN NGHIỆP · PHẦN MỀM QUẢN LÝ ZALOCRM · TỰ ĐỘNG HÓA VIDEO CAPCUTAPI · TOOL THEO YÊU CẦU ·</span>
+        <span>NGUYỄN ĐÌNH TUÂN · THIẾT KẾ WEBSITE CHUYÊN NGHIỆP · PHẦN MỀM QUẢN LÝ ZALOCRM · TỰ ĐỘNG HÓA VIDEO CAPCUTAPI · TOOL THEO YÊU CẦU ·</span>
+        <span>NGUYỄN ĐÌNH TUÂN · THIẾT KẾ WEBSITE CHUYÊN NGHIỆP · PHẦN MỀM QUẢN LÝ ZALOCRM · TỰ ĐỘNG HÓA VIDEO CAPCUTAPI · TOOL THEO YÊU CẦU ·</span>
+        <span>NGUYỄN ĐÌNH TUÂN · THIẾT KẾ WEBSITE CHUYÊN NGHIỆP · PHẦN MỀM QUẢN LÝ ZALOCRM · TỰ ĐỘNG HÓA VIDEO CAPCUTAPI · TOOL THEO YÊU CẦU ·</span>
+      </div>
+    </div>
+
+    <!-- 5. READ BY TOPIC — Bauhaus 2x3 Geometric Grid -->
+    <section id="topics" class="px-[var(--gutter-x)] py-16 lg:py-24 bg-[var(--bg-paper)]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-14">
+        <div class="shrink-0">
+          <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">CHUYÊN MÔN</p>
+          <h2 class="text-[clamp(2rem,3.8vw,4.5rem)] font-normal leading-none tracking-[-0.035em] lg:whitespace-nowrap">
+            <span class="line-mask"><span class="js-line-reveal line-inner">Lĩnh vực làm việc</span></span>
+          </h2>
+        </div>
+        <p class="text-sm lg:text-base text-[var(--ink-primary)] md:max-w-md md:text-right">
+          Từ thiết kế Website, vận hành hệ thống đến chăm sóc khách hàng Zalo &amp; làm Video AI tự động.
+        </p>
+      </div>
+
+      <div id="topics-grid" class="topics-grid" role="group" aria-label="Lọc tác phẩm theo lĩnh vực chuyên môn">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- 6. NEW THIS WEEK — 3D Helical / Spiral Drag & Scroll Carousel -->
+    <section id="latest" class="pt-12 lg:pt-20 pb-12 lg:pb-16 bg-[var(--bg-paper)]">
+      <div class="px-[var(--gutter-x)] flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">TRƯNG BÀY</p>
+          <h2 class="text-[clamp(2.25rem,4.4vw,5rem)] font-normal leading-none tracking-[-0.035em]">
+            <span class="line-mask"><span class="js-line-reveal line-inner">Kỹ năng &amp; Sản phẩm</span></span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div id="spiral-filter-pill" class="hidden items-center gap-2 rounded-full border border-[var(--ink-primary)] px-3.5 py-1.5 font-mono-tech text-[11px] tracking-[0.08em] uppercase">
+            <span id="spiral-filter-label">LỌC</span>
+            <button id="spiral-filter-clear" type="button" class="underline cursor-pointer hover:text-[var(--theme-primary-aa)]">Xóa lọc ×</button>
+          </div>
+          <button id="spiral-reset-btn" type="button" class="swiss-cta arrow-shift pb-1 border-b border-[var(--ink-primary)] text-base lg:text-lg cursor-pointer hover:text-[var(--theme-primary-aa)] hover:border-[var(--theme-primary-aa)] transition-colors inline-flex items-center gap-1.5">
+            <span>Xem tất cả</span>
+            <span class="arrow-right inline-block" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="spiral-stage" class="spiral-stage is-3d-active" tabindex="0" aria-label="Vòng xoắn ốc 3D trưng bày các dự án và kỹ năng của Nguyễn Đình Tuân. Kéo ngang, cuộn trang hoặc dùng phím mũi tên trái phải để xoay.">
+        <div class="spiral-tilt">
+          <div id="spiral-drum" class="spiral-drum">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-[var(--gutter-x)] mt-4 flex items-center justify-between font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-primary)]">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span class="hidden md:inline">CUỘN HOẶC KÉO ĐỂ XOAY</span>
+            <span class="md:hidden">VUỐT THẺ</span>
+          </span>
+          <div class="hidden md:inline-flex items-center gap-1 ml-2">
+            <button id="spiral-prev" type="button" class="border border-[var(--border-muted)] rounded px-2 py-0.5 cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors" aria-label="Xoay sang trái">←</button>
+            <button id="spiral-next" type="button" class="border border-[var(--border-muted)] rounded px-2 py-0.5 cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors" aria-label="Xoay sang phải">→</button>
+          </div>
+        </div>
+        <span id="spiral-count-label">24 DỰ ÁN &amp; KỸ NĂNG · CẬP NHẬT 2026</span>
+      </div>
+    </section>
+
+    <!-- 7. MARQUEE TICKER #2 (Primary Theme Surface) -->
+    <a id="marquee-vermilion" href="#newsletter" class="marquee-band marquee-band--vermilion block no-underline" aria-label="Thông báo Front-End Developer & Automation Tool — chuyển xuống biểu mẫu liên hệ">
+      <div class="marquee-track js-marquee-track font-mono-tech text-xs font-medium tracking-[0.1em] uppercase">
+        <span>NHẬN THIẾT KẾ WEBSITE &amp; LÀM TOOL TỰ ĐỘNG THEO YÊU CẦU · LIÊN HỆ 0369 966 301 HOẶC TELEGRAM @VIZITODEVBOT ↓ ·</span>
+        <span>NHẬN THIẾT KẾ WEBSITE &amp; LÀM TOOL TỰ ĐỘNG THEO YÊU CẦU · LIÊN HỆ 0369 966 301 HOẶC TELEGRAM @VIZITODEVBOT ↓ ·</span>
+        <span>NHẬN THIẾT KẾ WEBSITE &amp; LÀM TOOL TỰ ĐỘNG THEO YÊU CẦU · LIÊN HỆ 0369 966 301 HOẶC TELEGRAM @VIZITODEVBOT ↓ ·</span>
+        <span>NHẬN THIẾT KẾ WEBSITE &amp; LÀM TOOL TỰ ĐỘNG THEO YÊU CẦU · LIÊN HỆ 0369 966 301 HOẶC TELEGRAM @VIZITODEVBOT ↓ ·</span>
+      </div>
+    </a>
+
+    <!-- 8. PAST ISSUES — Stone Archive + Diptych Cards + Dual Magnetic Cursor -->
+    <section id="archive" class="archive-section py-16 lg:py-24">
+      <div class="px-[var(--gutter-x)] flex flex-wrap items-end justify-between gap-4 mb-10 lg:mb-14">
+        <div>
+          <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">LỘ TRÌNH THỰC CHIẾN · 2023–2026</p>
+          <h2 class="text-[clamp(2.25rem,4.4vw,5rem)] font-normal leading-none tracking-[-0.035em]">
+            <span class="line-mask"><span class="js-line-reveal line-inner">Hành trình dự án</span></span>
+          </h2>
+        </div>
+        <button id="archive-all-btn" type="button" class="swiss-cta arrow-shift pb-1 border-b border-[var(--ink-primary)] text-base lg:text-lg cursor-pointer hover:text-[var(--theme-primary-aa)] hover:border-[var(--theme-primary-aa)] transition-colors inline-flex items-center gap-1.5">
+          <span>Xem tóm tắt CV 2026</span>
+          <span class="arrow-right inline-block" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div id="archive-track-wrap" class="archive-track-wrap">
+        <div id="archive-track" class="archive-track" aria-label="Danh sách kinh nghiệm dự án kéo ngang">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       9. FOOTER, CONTACT FORM & INTERACTIVE STRIP
+       ====================================================================== -->
+  <footer class="bg-[var(--bg-paper)] pt-14 lg:pt-20 pb-8">
+    <div id="footer-grid" class="px-[var(--gutter-x)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-y-10 gap-x-8">
+      <!-- MENU -->
+      <div class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">ĐIỀU HƯỚNG</div>
+      <nav aria-label="Điều hướng chân trang" class="js-footer-col flex flex-col gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase">
+        <a href="#stories" class="hover:text-[var(--theme-primary-aa)] transition-colors">DỰ ÁN</a>
+        <a href="#topics" class="hover:text-[var(--theme-primary-aa)] transition-colors">KỸ NĂNG</a>
+        <a href="#latest" class="hover:text-[var(--theme-primary-aa)] transition-colors">TRƯNG BÀY</a>
+        <a href="#archive" class="hover:text-[var(--theme-primary-aa)] transition-colors">HỒ SƠ</a>
+        <a href="#hero" class="hover:text-[var(--theme-primary-aa)] transition-colors">GIỚI THIỆU</a>
+      </nav>
+
+      <!-- CONTACT FORM -->
+      <div id="newsletter" class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">LIÊN HỆ NHANH</div>
+      <div class="js-footer-col">
+        <form id="newsletter-form" class="max-w-xs" novalidate>
+          <p class="font-mono-tech text-xs tracking-[0.06em] uppercase leading-relaxed mb-6">
+            NHẬN BUILD WEB &amp; TOOL.<br />0369 966 301<br /><span class="text-[11px] tracking-[0.02em] text-[var(--ink-muted)]">NGUYENDINHTUAN22824@GMAIL.COM</span>
+          </p>
+          <label for="newsletter-email" class="sr-only">Địa chỉ email của bạn</label>
+          <div class="input-underline-wrap relative">
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="EMAIL CỦA BẠN"
+              class="w-full bg-transparent border-0 border-b border-[var(--ink-primary)] py-2 font-mono-tech text-xs tracking-[0.08em] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            />
+            <span class="input-focus-bar" aria-hidden="true"></span>
+          </div>
+          <button
+            type="submit"
+            class="arrow-shift mt-4 inline-flex items-center gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors"
+          >
+            <span>GỬI LIÊN HỆ</span>
+            <span class="arrow-right inline-block" aria-hidden="true">→</span>
+          </button>
+          <p id="newsletter-status" role="status" aria-live="polite" class="mt-3 font-mono-tech text-[11px] tracking-[0.04em] min-h-[1.25rem]"></p>
+        </form>
+      </div>
+
+      <!-- REAL LINKS -->
+      <div class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">KẾT NỐI</div>
+      <div class="js-footer-col flex flex-col gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase">
+        <a href="mailto:nguyendinhtuan22824@gmail.com" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GỬI EMAIL ↗</a>
+        <a href="tel:0369966301" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">0369 966 301 ↗</a>
+        <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB · 27 ↗</a>
+        <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">@VIZITODEVBOT ↗</a>
+        <a href="https://www.topcv.vn/xem-cv/UA1XAAFTUQQHA1VSVlUGU1JTCAgDCgEHDFVTUQ0fbf" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">XEM CV TOPCV ↗</a>
+      </div>
+    </div>
+
+    <!-- Generous Swiss Negative Space + Bottom Legal Bar -->
+    <div class="px-[var(--gutter-x)] mt-28 lg:mt-56 mb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end font-mono-tech text-[11px] tracking-[0.08em] uppercase">
+      <div class="text-[var(--ink-muted)] leading-relaxed">
+        NGUYỄN ĐÌNH TUÂN®<br />CẦU GIẤY, HÀ NỘI · ĐH GTVT (UTC).
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button id="privacy-btn" type="button" class="arrow-shift cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          <span>HỒ SƠ CV ĐẦY ĐỦ</span>
+          <span class="arrow-right inline-block" aria-hidden="true">→</span>
+        </button>
+        <button id="motion-toggle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-0.5 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap" aria-pressed="false">
+          HIỆU ỨNG: BẬT
+        </button>
+        <button id="theme-cycle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-0.5 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap">
+          TÔNG: XANH
+        </button>
+      </div>
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 whitespace-nowrap">
+        <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB</a>
+        <a href="https://www.youtube.com/@tunawebdev" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">YOUTUBE</a>
+        <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">TELEGRAM</a>
+        <a href="https://gitlab.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITLAB</a>
+      </div>
+      <div class="lg:text-right">
+        <a href="#top" id="back-to-top" class="arrow-shift inline-flex items-center gap-1 hover:text-[var(--theme-primary-aa)] transition-colors">
+          <span>LÊN ĐẦU TRANG</span>
+          <span class="arrow-up inline-block" aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom 6-Tile Interactive Strip -->
+    <div id="footer-strip" class="footer-strip" aria-label="Thư viện hình ảnh dự án">
+      <!-- Populated by app.js -->
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING MAGNETIC CURSOR (Archive) + MODALS / DRAWER
+       ====================================================================== -->
+  <div id="floating-cursor" class="floating-cursor" aria-hidden="true">XEM →</div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer fixed inset-0 bg-[var(--theme-dark)] text-[var(--theme-dark-on)] p-6 flex flex-col justify-between overflow-y-auto md:hidden" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <span class="text-lg font-medium">Đình Tuân</span>
+      <button id="mobile-menu-close" type="button" class="font-mono-tech text-xs tracking-[0.08em] uppercase border border-white/40 rounded-full px-3 py-1 cursor-pointer">
+        Đóng ×
+      </button>
+    </div>
+    <nav class="flex flex-col gap-5 text-4xl tracking-tight" aria-label="Điều hướng di động">
+      <a href="#stories" class="mobile-nav-link hover:text-[var(--theme-secondary)]">Dự án</a>
+      <a href="#topics" class="mobile-nav-link hover:text-[var(--theme-soft)]">Kỹ năng</a>
+      <a href="#latest" class="mobile-nav-link hover:text-[var(--theme-secondary)]">Trưng bày</a>
+      <a href="#archive" class="mobile-nav-link hover:text-[var(--theme-soft)]">Hồ sơ</a>
+      <a href="#newsletter" class="mobile-nav-link text-[var(--theme-soft)]">Liên hệ +</a>
+    </nav>
+    <div class="space-y-4">
+      <div>
+        <p class="font-mono-tech text-[10px] tracking-[0.08em] uppercase text-white/60 mb-2">CHỌN TÔNG MÀU</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="theme-chip-btn is-active" data-theme-pick="cobalt" aria-pressed="true">1. Xanh</button>
+          <button type="button" class="theme-chip-btn" data-theme-pick="executive" aria-pressed="false">2. Doanh nhân</button>
+          <button type="button" class="theme-chip-btn" data-theme-pick="editorial" aria-pressed="false">3. Tạp chí</button>
+        </div>
+      </div>
+      <p class="font-mono-tech text-xs tracking-[0.08em] uppercase text-white/60">
+        ANSOLUTION JSC · CẦU GIẤY, HÀ NỘI · 0369 966 301
+      </p>
+    </div>
+  </div>
+
+  <!-- Project / Case Study Reader Modal -->
+  <div id="reader-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div data-lenis-prevent class="bg-[var(--bg-paper)] text-[var(--ink-primary)] w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[14px] border border-[var(--ink-primary)] p-6 lg:p-10 relative">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-[var(--ink-primary)]">
+        <span id="modal-eyebrow" class="font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">PORTFOLIO · CV</span>
+        <button id="modal-close" type="button" class="font-mono-tech text-xs tracking-[0.08em] uppercase border border-[var(--ink-primary)] rounded-full px-3 py-1 cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors">
+          ĐÓNG ×
+        </button>
+      </div>
+      <div id="modal-body" class="pt-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger + Observer + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Observer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Data & Application Engine -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

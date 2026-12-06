@@ -1,0 +1,11 @@
+{
+  "name": "nguyendinhtuan-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nguyễn Đình Tuân — Portfolio 2026 (Phát triển Web & Giải pháp Tự động hóa)",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
