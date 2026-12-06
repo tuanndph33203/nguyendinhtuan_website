@@ -1300,7 +1300,7 @@
     if (privacyBtn) {
       privacyBtn.addEventListener('click', () => {
         openModal(
-          'HỒ SƠ CÁ NHÂN · NGUYỄN ĐÌNH TUÂN (22/08/2004)',
+          'HỒ SƠ CÁ NHÂN · NGUYỄN ĐÌNH TUÂN',
           `<h2 id="modal-title" class="text-3xl mb-3">Phát triển Website &amp; Giải pháp Tự động hóa</h2>
            <p class="font-mono-tech text-xs uppercase text-[var(--theme-primary-aa)] mb-5">CẦU GIẤY, HÀ NỘI · 0369 966 301 · NGUYENDINHTUAN22824@GMAIL.COM</p>
            <div class="space-y-3 text-sm leading-relaxed text-[var(--ink-body)] mb-6">

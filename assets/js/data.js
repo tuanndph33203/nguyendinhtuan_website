@@ -6,7 +6,7 @@
     editorQuote:
       '“Biến quy trình thủ công phức tạp — từ chăm sóc khách hàng trên Zalo đến dựng video hàng loạt — thành công cụ tự động, dễ sử dụng cho mọi người.”',
     editorName:
-      'Nguyễn Đình Tuân (22/08/2004) — Phát triển Web & Phần mềm Tự động · ĐH Giao thông Vận tải (UTC) (GPA 3.51/4.0)',
+      'Nguyễn Đình Tuân — Phát triển Web & Phần mềm Tự động · ĐH Giao thông Vận tải (UTC) (GPA 3.51/4.0)',
     stats: '3+ NĂM KINH NGHIỆM · 750 TOEIC · HÀ NỘI',
   },
 
