@@ -876,6 +876,13 @@ body {
   display: none;
 }
 
+@media (max-width: 639px) {
+  .footer-strip {
+    grid-template-columns: repeat(6, minmax(110px, 1fr));
+    gap: 8px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Modals & User-Controlled Reduced Motion
    -------------------------------------------------------------------------- */

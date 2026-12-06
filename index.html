@@ -314,86 +314,95 @@
   <!-- ======================================================================
        9. FOOTER, CONTACT FORM & INTERACTIVE STRIP
        ====================================================================== -->
-  <footer class="bg-[var(--bg-paper)] pt-14 lg:pt-20 pb-8">
-    <div id="footer-grid" class="px-[var(--gutter-x)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-y-10 gap-x-8">
-      <!-- MENU -->
-      <div class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">ĐIỀU HƯỚNG</div>
-      <nav aria-label="Điều hướng chân trang" class="js-footer-col flex flex-col gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase">
-        <a href="#stories" class="hover:text-[var(--theme-primary-aa)] transition-colors">DỰ ÁN</a>
-        <a href="#topics" class="hover:text-[var(--theme-primary-aa)] transition-colors">KỸ NĂNG</a>
-        <a href="#latest" class="hover:text-[var(--theme-primary-aa)] transition-colors">TRƯNG BÀY</a>
-        <a href="#archive" class="hover:text-[var(--theme-primary-aa)] transition-colors">HỒ SƠ</a>
-        <a href="#hero" class="hover:text-[var(--theme-primary-aa)] transition-colors">GIỚI THIỆU</a>
-      </nav>
-
+  <footer class="bg-[var(--bg-paper)] border-t border-[var(--border-subtle)] pt-10 lg:pt-16 pb-6">
+    <div id="footer-grid" class="px-[var(--gutter-x)] grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-7 lg:gap-x-10 lg:gap-y-0">
       <!-- CONTACT FORM -->
-      <div id="newsletter" class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">LIÊN HỆ NHANH</div>
-      <div class="js-footer-col">
-        <form id="newsletter-form" class="max-w-xs" novalidate>
-          <p class="font-mono-tech text-xs tracking-[0.06em] uppercase leading-relaxed mb-6">
-            NHẬN BUILD WEB &amp; TOOL.<br />0369 966 301<br /><span class="text-[11px] tracking-[0.02em] text-[var(--ink-muted)]">NGUYENDINHTUAN22824@GMAIL.COM</span>
+      <div id="newsletter" class="col-span-2 lg:col-span-5 lg:order-2 js-footer-col">
+        <div class="font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-2">LIÊN HỆ NHANH</div>
+        <form id="newsletter-form" class="max-w-md" novalidate>
+          <p class="text-sm font-medium text-[var(--ink-primary)] leading-snug mb-1">
+            Nhận thiết kế Website &amp; Tool Tự động hóa
+          </p>
+          <p class="font-mono-tech text-[11px] tracking-[0.03em] text-[var(--ink-muted)] mb-3.5">
+            0369 966 301 · nguyendinhtuan22824@gmail.com
           </p>
           <label for="newsletter-email" class="sr-only">Địa chỉ email của bạn</label>
-          <div class="input-underline-wrap relative">
-            <input
-              id="newsletter-email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="EMAIL CỦA BẠN"
-              class="w-full bg-transparent border-0 border-b border-[var(--ink-primary)] py-2 font-mono-tech text-xs tracking-[0.08em] placeholder:text-[var(--ink-muted)] focus:outline-none"
-            />
-            <span class="input-focus-bar" aria-hidden="true"></span>
+          <div class="flex items-end gap-3">
+            <div class="input-underline-wrap relative flex-1 min-w-0">
+              <input
+                id="newsletter-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="EMAIL CỦA BẠN"
+                class="w-full bg-transparent border-0 border-b border-[var(--ink-primary)] py-2 font-mono-tech text-xs tracking-[0.08em] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              />
+              <span class="input-focus-bar" aria-hidden="true"></span>
+            </div>
+            <button
+              type="submit"
+              class="arrow-shift shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--ink-primary)] font-mono-tech text-[11px] tracking-[0.08em] uppercase cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors"
+            >
+              <span>GỬI</span>
+              <span class="arrow-right inline-block" aria-hidden="true">→</span>
+            </button>
           </div>
-          <button
-            type="submit"
-            class="arrow-shift mt-4 inline-flex items-center gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors"
-          >
-            <span>GỬI LIÊN HỆ</span>
-            <span class="arrow-right inline-block" aria-hidden="true">→</span>
-          </button>
-          <p id="newsletter-status" role="status" aria-live="polite" class="mt-3 font-mono-tech text-[11px] tracking-[0.04em] min-h-[1.25rem]"></p>
+          <p id="newsletter-status" role="status" aria-live="polite" class="mt-2 font-mono-tech text-[11px] tracking-[0.04em] min-h-[1rem]"></p>
         </form>
       </div>
 
+      <!-- MENU -->
+      <div class="col-span-1 lg:col-span-3 lg:order-1 js-footer-col">
+        <div class="font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-2.5">ĐIỀU HƯỚNG</div>
+        <nav aria-label="Điều hướng chân trang" class="flex flex-col gap-1.5 font-mono-tech text-xs tracking-[0.08em] uppercase">
+          <a href="#stories" class="hover:text-[var(--theme-primary-aa)] transition-colors">DỰ ÁN</a>
+          <a href="#topics" class="hover:text-[var(--theme-primary-aa)] transition-colors">KỸ NĂNG</a>
+          <a href="#latest" class="hover:text-[var(--theme-primary-aa)] transition-colors">TRƯNG BÀY</a>
+          <a href="#archive" class="hover:text-[var(--theme-primary-aa)] transition-colors">HỒ SƠ</a>
+          <a href="#hero" class="hover:text-[var(--theme-primary-aa)] transition-colors">GIỚI THIỆU</a>
+        </nav>
+      </div>
+
       <!-- REAL LINKS -->
-      <div class="js-footer-col font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)]">KẾT NỐI</div>
-      <div class="js-footer-col flex flex-col gap-2 font-mono-tech text-xs tracking-[0.08em] uppercase">
-        <a href="mailto:nguyendinhtuan22824@gmail.com" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GỬI EMAIL ↗</a>
-        <a href="tel:0369966301" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">0369 966 301 ↗</a>
-        <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB · 27 ↗</a>
-        <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">@VIZITODEVBOT ↗</a>
-        <a href="https://www.topcv.vn/xem-cv/UA1XAAFTUQQHA1VSVlUGU1JTCAgDCgEHDFVTUQ0fbf" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">XEM CV TOPCV ↗</a>
+      <div class="col-span-1 lg:col-span-4 lg:order-3 js-footer-col">
+        <div class="font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-2.5">KẾT NỐI</div>
+        <div class="flex flex-col gap-1.5 font-mono-tech text-xs tracking-[0.08em] uppercase">
+          <a href="mailto:nguyendinhtuan22824@gmail.com" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GỬI EMAIL ↗</a>
+          <a href="tel:0369966301" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">0369 966 301 ↗</a>
+          <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB · 27 ↗</a>
+          <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">@VIZITODEVBOT ↗</a>
+          <a href="https://www.topcv.vn/xem-cv/UA1XAAFTUQQHA1VSVlUGU1JTCAgDCgEHDFVTUQ0fbf" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">XEM CV TOPCV ↗</a>
+        </div>
       </div>
     </div>
 
-    <!-- Generous Swiss Negative Space + Bottom Legal Bar -->
-    <div class="px-[var(--gutter-x)] mt-28 lg:mt-56 mb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end font-mono-tech text-[11px] tracking-[0.08em] uppercase">
-      <div class="text-[var(--ink-muted)] leading-relaxed">
-        NGUYỄN ĐÌNH TUÂN®<br />CẦU GIẤY, HÀ NỘI · ĐH GTVT (UTC).
+    <!-- Compact Utility & Legal Bar -->
+    <div class="px-[var(--gutter-x)] mt-8 lg:mt-14 pt-5 border-t border-[var(--border-subtle)] mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between font-mono-tech text-[11px] tracking-[0.06em] uppercase">
+      <div class="text-[var(--ink-muted)] leading-snug">
+        NGUYỄN ĐÌNH TUÂN® · CẦU GIẤY, HÀ NỘI · ĐH GTVT (UTC)
       </div>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button id="privacy-btn" type="button" class="arrow-shift cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
-          <span>HỒ SƠ CV ĐẦY ĐỦ</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="privacy-btn" type="button" class="arrow-shift border border-[var(--border-muted)] rounded-full px-2.5 py-1 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+          <span>HỒ SƠ CV</span>
           <span class="arrow-right inline-block" aria-hidden="true">→</span>
         </button>
-        <button id="motion-toggle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-0.5 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap" aria-pressed="false">
+        <button id="motion-toggle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-1 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap" aria-pressed="false">
           HIỆU ỨNG: BẬT
         </button>
-        <button id="theme-cycle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-0.5 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap">
+        <button id="theme-cycle-btn" type="button" class="border border-[var(--border-muted)] rounded-full px-2.5 py-1 text-[10px] cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors whitespace-nowrap">
           TÔNG: XANH
         </button>
       </div>
-      <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 whitespace-nowrap">
-        <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB</a>
-        <a href="https://www.youtube.com/@tunawebdev" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">YOUTUBE</a>
-        <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">TELEGRAM</a>
-        <a href="https://gitlab.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITLAB</a>
-      </div>
-      <div class="lg:text-right">
-        <a href="#top" id="back-to-top" class="arrow-shift inline-flex items-center gap-1 hover:text-[var(--theme-primary-aa)] transition-colors">
-          <span>LÊN ĐẦU TRANG</span>
+      <div class="flex items-center justify-between lg:justify-end gap-4">
+        <div class="flex items-center gap-3 text-[10px] sm:text-[11px]">
+          <a href="https://github.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITHUB</a>
+          <a href="https://www.youtube.com/@tunawebdev" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">YOUTUBE</a>
+          <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">TELEGRAM</a>
+          <a href="https://gitlab.com/tuanndph33203" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary-aa)] transition-colors">GITLAB</a>
+        </div>
+        <a href="#top" id="back-to-top" class="arrow-shift inline-flex items-center gap-1 whitespace-nowrap hover:text-[var(--theme-primary-aa)] transition-colors">
+          <span>LÊN ĐẦU</span>
           <span class="arrow-up inline-block" aria-hidden="true">↑</span>
         </a>
       </div>
