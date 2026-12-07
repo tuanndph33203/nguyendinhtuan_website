@@ -12,3 +12,6 @@
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/videos/*
+  Cache-Control: public, max-age=31536000, immutable

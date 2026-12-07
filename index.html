@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nguyễn Đình Tuân — Phát triển Web &amp; Giải pháp Tự động hóa | Portfolio 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231D4ED8'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='white' font-family='sans-serif'%3ET%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Portfolio của Nguyễn Đình Tuân — Kỹ sư phát triển Website &amp; Công cụ Tự động hóa (ZaloCRM, CapCutAPI Studio, Trợ lý AI). Tốt nghiệp ĐH Giao thông Vận tải (UTC) GPA 3.51/4.0, 750 TOEIC." />
   <script>
     (function () {
@@ -23,8 +24,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Pre-built Tailwind CSS v4 + Custom Design Tokens -->
-  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=202604" />
-  <link rel="stylesheet" href="assets/css/editorial.css?v=202605" />
+  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=202614" />
+  <link rel="stylesheet" href="assets/css/editorial.css?v=202614" />
 </head>
 <body class="bg-[var(--bg-paper)] text-[var(--ink-primary)] antialiased">
 
@@ -72,10 +73,11 @@
         </a>
 
         <nav id="header-nav" class="header-nav" aria-label="Điều hướng chính">
-          <div class="hidden md:flex items-center gap-7 lg:gap-10 text-base lg:text-lg font-normal">
+          <div class="hidden md:flex items-center gap-6 lg:gap-9 text-base lg:text-lg font-normal">
             <a href="#stories" class="nav-link swiss-link">Dự án</a>
             <a href="#topics" class="nav-link swiss-link">Kỹ năng</a>
             <a href="#latest" class="nav-link swiss-link">Trưng bày</a>
+            <a href="#web-demos" class="nav-link swiss-link whitespace-nowrap">Mẫu Web</a>
             <a href="#archive" class="nav-link swiss-link">Hồ sơ</a>
           </div>
 
@@ -96,25 +98,25 @@
         </nav>
       </header>
 
-      <section id="hero" class="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100svh-var(--header-h))]">
+      <section id="hero" class="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[calc(100svh-var(--header-h))]">
         <!-- Left 50%: Editorial Typography + Staggered TOC -->
-        <div class="flex flex-col justify-between px-[var(--gutter-x)] py-6 lg:py-[clamp(1.25rem,3vh,2.5rem)] bg-[var(--bg-paper)]">
+        <div class="flex flex-col justify-between px-[var(--gutter-x)] py-4 lg:py-[clamp(1.25rem,3vh,2.5rem)] bg-[var(--bg-paper)]">
           <div>
-            <p id="hero-eyebrow" class="font-mono-tech text-[11px] lg:text-xs tracking-[0.08em] uppercase text-[var(--ink-primary)] mb-3 lg:mb-[clamp(0.75rem,2vh,1.5rem)]">
+            <p id="hero-eyebrow" class="font-mono-tech text-[11px] lg:text-xs tracking-[0.08em] uppercase text-[var(--ink-primary)] mb-2 lg:mb-[clamp(0.75rem,2vh,1.5rem)]">
               WEB &amp; TỰ ĐỘNG HÓA · HÀ NỘI · 2026
             </p>
             <h1 class="hero-display text-[var(--ink-primary)]">
               <span class="line-mask"><span class="hero-reveal line-inner">Đình</span></span>
               <span class="line-mask"><span class="hero-reveal line-inner">Tuân</span></span>
             </h1>
-            <a id="hero-cta-link" href="#stories" class="swiss-cta arrow-shift inline-flex items-center gap-2 mt-5 lg:mt-[clamp(1rem,2.4vh,2rem)] pb-1.5 border-b-2 border-[var(--ink-primary)] text-lg lg:text-xl xl:text-2xl font-normal hover:text-[var(--theme-primary-aa)] hover:border-[var(--theme-primary-aa)] transition-colors">
+            <a id="hero-cta-link" href="#stories" class="swiss-cta arrow-shift inline-flex items-center gap-2 mt-3.5 lg:mt-[clamp(1rem,2.4vh,2rem)] pb-1.5 border-b-2 border-[var(--ink-primary)] text-base sm:text-lg lg:text-xl xl:text-2xl font-normal hover:text-[var(--theme-primary-aa)] hover:border-[var(--theme-primary-aa)] transition-colors">
               <span>Xem dự án nổi bật</span>
               <span class="arrow-right inline-block" aria-hidden="true">→</span>
             </a>
           </div>
 
-          <div class="mt-8 lg:mt-6">
-            <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">
+          <div class="mt-5 lg:mt-6">
+            <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-2 lg:mb-3">
               KINH NGHIỆM CÔNG TÁC
             </p>
             <ul id="hero-toc" class="space-y-2 lg:space-y-2.5" aria-label="Quá trình công tác theo từng năm">
@@ -124,7 +126,7 @@
         </div>
 
         <!-- Right 50%: Full-bleed Photo + Graphic Overlay Frame + Scroll Watermark -->
-        <div id="hero-media-col" class="relative min-h-[58vh] lg:min-h-0 overflow-hidden bg-[var(--theme-dark)]">
+        <div id="hero-media-col" class="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-0 overflow-hidden bg-[var(--theme-dark)]">
           <div id="hero-photo-reveal" class="hero-photo-reveal w-full h-full">
             <img
               id="hero-photo-img"
@@ -165,10 +167,10 @@
     </div>
 
     <!-- 3. STORIES — Editorial Header, 42/58 Lead Feature & 25/75 Swiss Hairline Grid -->
-    <section id="stories" class="px-[var(--gutter-x)] pt-16 lg:pt-24 pb-16 lg:pb-24 bg-[var(--bg-paper)]">
+    <section id="stories" class="px-[var(--gutter-x)] pt-12 pb-12 lg:pt-24 lg:pb-24 bg-[var(--bg-paper)]">
       <div class="pb-8">
         <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">SẢN PHẨM THỰC TẾ · 2024–2026</p>
-        <h2 class="text-[clamp(2.5rem,4.6vw,5.25rem)] font-normal leading-none tracking-[-0.035em] mb-6">
+        <h2 class="text-[var(--text-h2)] font-normal leading-[1.12] tracking-[-0.035em] mb-6">
           <span class="line-mask"><span class="js-line-reveal line-inner">Dự án tiêu biểu</span></span>
         </h2>
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -210,15 +212,15 @@
     </div>
 
     <!-- 5. READ BY TOPIC — Bauhaus 2x3 Geometric Grid -->
-    <section id="topics" class="px-[var(--gutter-x)] py-16 lg:py-24 bg-[var(--bg-paper)]">
+    <section id="topics" class="px-[var(--gutter-x)] py-12 lg:py-24 bg-[var(--bg-paper)]">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-14">
         <div class="shrink-0">
           <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">CHUYÊN MÔN</p>
-          <h2 class="text-[clamp(2rem,3.8vw,4.5rem)] font-normal leading-none tracking-[-0.035em] lg:whitespace-nowrap">
+          <h2 class="text-[var(--text-h2)] font-normal leading-[1.12] tracking-[-0.035em] lg:whitespace-nowrap">
             <span class="line-mask"><span class="js-line-reveal line-inner">Lĩnh vực làm việc</span></span>
           </h2>
         </div>
-        <p class="text-sm lg:text-base text-[var(--ink-primary)] md:max-w-md md:text-right">
+        <p class="text-[var(--text-p)] leading-relaxed text-[var(--ink-primary)] md:max-w-md md:text-right">
           Từ thiết kế Website, vận hành hệ thống đến chăm sóc khách hàng Zalo &amp; làm Video AI tự động.
         </p>
       </div>
@@ -233,7 +235,7 @@
       <div class="px-[var(--gutter-x)] flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">TRƯNG BÀY</p>
-          <h2 class="text-[clamp(2.25rem,4.4vw,5rem)] font-normal leading-none tracking-[-0.035em]">
+          <h2 class="text-[var(--text-h2)] font-normal leading-[1.12] tracking-[-0.035em]">
             <span class="line-mask"><span class="js-line-reveal line-inner">Kỹ năng &amp; Sản phẩm</span></span>
           </h2>
         </div>
@@ -276,6 +278,64 @@
       </div>
     </section>
 
+    <!-- 6.5. INTERACTIVE WEB SHOWCASE (47 Featured Video-Preview-Only Web Templates) -->
+    <section id="web-demos" class="px-[var(--gutter-x)] py-12 lg:py-24 bg-[var(--bg-paper)] border-t border-[var(--border-subtle)]" aria-label="Kho 47 giao diện web xem video demo">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-6 lg:mb-12">
+        <div>
+          <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">
+            KHO SẢN PHẨM WEB · VIDEO DEMO TRỰC QUAN
+          </p>
+          <h2 class="text-[var(--text-h2)] font-normal leading-[1.12] tracking-[-0.035em]">
+            <span class="line-mask"><span class="js-line-reveal line-inner">47 Giao diện Web Tương tác</span></span>
+          </h2>
+        </div>
+        <p class="text-[var(--text-p)] text-[var(--ink-body)] lg:max-w-md lg:text-right leading-relaxed">
+          Bộ sưu tập 47 giao diện Web &amp; Landing Page hoàn chỉnh hiệu ứng cuộn &amp; tương tác 3D. Nhấn vào từng thẻ để xem video demo thực tế — không chia sẻ mã nguồn.
+        </p>
+      </div>
+
+      <!-- Filter Chips, Search & Counter -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-subtle)]">
+        <div id="demos-filter-bar" class="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:overflow-visible no-scrollbar" role="group" aria-label="Lọc theo nhóm giao diện web">
+          <button type="button" class="demo-filter-btn is-active" data-demo-cat="ALL" aria-pressed="true">Tất cả (47)</button>
+          <button type="button" class="demo-filter-btn" data-demo-cat="UI Blocks" aria-pressed="false">UI Blocks (6)</button>
+          <button type="button" class="demo-filter-btn" data-demo-cat="Tương tác 3D" aria-pressed="false">Tương tác 3D (8)</button>
+          <button type="button" class="demo-filter-btn" data-demo-cat="Luxury & AI" aria-pressed="false">Luxury &amp; AI (8)</button>
+          <button type="button" class="demo-filter-btn" data-demo-cat="Landing Page" aria-pressed="false">Landing Page (25)</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:flex-none sm:w-64">
+            <label for="demos-search-input" class="sr-only">Tìm mẫu giao diện web</label>
+            <input
+              id="demos-search-input"
+              type="search"
+              placeholder="Tìm mẫu web..."
+              class="w-full px-3.5 py-2 rounded-full bg-transparent border border-[var(--border-muted)] font-mono-tech text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--theme-primary)]"
+            />
+          </div>
+          <span id="demos-count-label" class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] whitespace-nowrap">
+            HIỂN THỊ 10 / 47 MẪU
+          </span>
+        </div>
+      </div>
+
+      <!-- 5-Column Responsive Video-Preview Grid (columns x 2 items per page) -->
+      <div id="web-demos-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Populated by app.js from window.PORTFOLIO_DEMOS -->
+      </div>
+
+      <!-- Load More (+columns x 2) / Collapse Pagination -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <button id="demos-load-more-btn" type="button" class="swiss-cta arrow-shift inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[var(--ink-primary)] font-mono-tech text-xs tracking-[0.08em] uppercase cursor-pointer hover:bg-[var(--theme-dark)] hover:text-[var(--theme-dark-on)] transition-colors">
+          <span>Hiển thị thêm 10 mẫu (còn 37) ↓</span>
+        </button>
+        <button id="demos-collapse-btn" type="button" style="display:none" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-muted)] font-mono-tech text-xs tracking-[0.08em] uppercase text-[var(--ink-muted)] cursor-pointer hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)] transition-colors">
+          <span>Thu gọn về 10 mẫu ↑</span>
+        </button>
+      </div>
+    </section>
+
     <!-- 7. MARQUEE TICKER #2 (Primary Theme Surface) -->
     <a id="marquee-vermilion" href="#newsletter" class="marquee-band marquee-band--vermilion block no-underline" aria-label="Thông báo Front-End Developer & Automation Tool — chuyển xuống biểu mẫu liên hệ">
       <div class="marquee-track js-marquee-track font-mono-tech text-xs font-medium tracking-[0.1em] uppercase">
@@ -287,11 +347,11 @@
     </a>
 
     <!-- 8. PAST ISSUES — Stone Archive + Diptych Cards + Dual Magnetic Cursor -->
-    <section id="archive" class="archive-section py-16 lg:py-24">
+    <section id="archive" class="archive-section py-12 lg:py-24">
       <div class="px-[var(--gutter-x)] flex flex-wrap items-end justify-between gap-4 mb-10 lg:mb-14">
         <div>
           <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-3">LỘ TRÌNH THỰC CHIẾN · 2023–2026</p>
-          <h2 class="text-[clamp(2.25rem,4.4vw,5rem)] font-normal leading-none tracking-[-0.035em]">
+          <h2 class="text-[var(--text-h2)] font-normal leading-[1.12] tracking-[-0.035em]">
             <span class="line-mask"><span class="js-line-reveal line-inner">Hành trình dự án</span></span>
           </h2>
         </div>
@@ -358,6 +418,7 @@
           <a href="#stories" class="hover:text-[var(--theme-primary-aa)] transition-colors">DỰ ÁN</a>
           <a href="#topics" class="hover:text-[var(--theme-primary-aa)] transition-colors">KỸ NĂNG</a>
           <a href="#latest" class="hover:text-[var(--theme-primary-aa)] transition-colors">TRƯNG BÀY</a>
+          <a href="#web-demos" class="hover:text-[var(--theme-primary-aa)] transition-colors">MẪU WEB</a>
           <a href="#archive" class="hover:text-[var(--theme-primary-aa)] transition-colors">HỒ SƠ</a>
           <a href="#hero" class="hover:text-[var(--theme-primary-aa)] transition-colors">GIỚI THIỆU</a>
         </nav>
@@ -430,6 +491,7 @@
       <a href="#stories" class="mobile-nav-link hover:text-[var(--theme-secondary)]">Dự án</a>
       <a href="#topics" class="mobile-nav-link hover:text-[var(--theme-soft)]">Kỹ năng</a>
       <a href="#latest" class="mobile-nav-link hover:text-[var(--theme-secondary)]">Trưng bày</a>
+      <a href="#web-demos" class="mobile-nav-link hover:text-[var(--theme-soft)]">Mẫu Web</a>
       <a href="#archive" class="mobile-nav-link hover:text-[var(--theme-soft)]">Hồ sơ</a>
       <a href="#newsletter" class="mobile-nav-link text-[var(--theme-soft)]">Liên hệ +</a>
     </nav>
@@ -463,6 +525,90 @@
     </div>
   </div>
 
+  <!-- Motdes-Style Dark 2-Column Split Cinema Detail Modal (Preview Only, No Code/Download) -->
+  <div id="demo-preview-modal" class="demo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demo-preview-title">
+    <div class="demo-modal-layout">
+      <!-- Left: Full-Height Cinema Video Stage -->
+      <div class="demo-stage-card">
+        <video
+          id="demo-preview-video"
+          class="demo-video-player"
+          controls
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          controlsList="nodownload"
+          disablePictureInPicture
+        ></video>
+      </div>
+
+      <!-- Right: Elevated Detail Sidebar -->
+      <aside class="demo-detail-panel" data-lenis-prevent>
+        <button id="demo-preview-close" type="button" class="demo-detail-close" aria-label="Đóng xem trước">×</button>
+
+        <div class="demo-detail-eyebrow">
+          <span class="demo-detail-accent" aria-hidden="true"></span>
+          <span>Xem trước mẫu · <strong id="demo-preview-index" class="font-medium text-white/85">#01</strong></span>
+        </div>
+
+        <h3 id="demo-preview-title" class="demo-detail-title">Xem video demo</h3>
+        <p id="demo-preview-cat" class="demo-detail-cat">Thiết kế Web · UI Blocks</p>
+        <p id="demo-preview-summary" class="demo-detail-summary"></p>
+
+        <div class="demo-detail-actions">
+          <div class="demo-detail-nav-pair">
+            <button id="demo-preview-prev" type="button" class="demo-detail-btn demo-detail-btn--half" aria-label="Mẫu trước">← Mẫu trước</button>
+            <button id="demo-preview-next" type="button" class="demo-detail-btn demo-detail-btn--half" aria-label="Mẫu tiếp">Mẫu tiếp →</button>
+          </div>
+          <button id="demo-preview-fullscreen" type="button" class="demo-detail-btn">⛶ Xem toàn màn hình</button>
+          <button id="demo-preview-inquire" type="button" class="demo-detail-cta">
+            <span class="demo-detail-cta-dot" aria-hidden="true"></span>
+            <span>Đặt làm mẫu này</span>
+          </button>
+          <p class="demo-detail-note">
+            Bản trưng bày chỉ hỗ trợ xem trước trực quan — không chia sẻ mã nguồn.<br />
+            Tùy chỉnh trọn gói giao diện, nội dung &amp; hiệu ứng theo thương hiệu.
+          </p>
+        </div>
+
+        <div class="demo-detail-utility-row">
+          <button id="demo-preview-like" type="button" class="demo-detail-icon-btn" aria-pressed="false" aria-label="Lưu mẫu yêu thích">♡</button>
+          <button id="demo-preview-share" type="button" class="demo-detail-btn demo-detail-btn--compact">🔗 Chia sẻ</button>
+          <button id="demo-preview-quote" type="button" class="demo-detail-white-sm">Báo giá ↗</button>
+        </div>
+
+        <div class="demo-detail-footer">
+          <div class="demo-detail-footer-head">
+            <span>Triển khai nhanh</span>
+            <span>Phản hồi trong 24h</span>
+          </div>
+          <a href="https://t.me/vizitodevbot" target="_blank" rel="noopener noreferrer" class="demo-detail-link">
+            <span class="demo-detail-link-ico demo-detail-link-ico--tg" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 5L2 12.5L9 13.5M21 5L18.5 20L9 13.5M21 5L9 13.5M9 13.5V19L12.5 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="demo-detail-link-text">
+              <strong>Nhắn Telegram trực tiếp</strong>
+              <small>@vizitodevbot · Gửi mã mẫu để báo giá</small>
+            </span>
+            <span class="demo-detail-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="tel:0369966301" class="demo-detail-link">
+            <span class="demo-detail-link-ico demo-detail-link-ico--tel" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="demo-detail-link-text">
+              <strong>Gọi / Zalo tư vấn nhanh</strong>
+              <small>0369 966 301 · Tư vấn thiết kế &amp; tích hợp</small>
+            </span>
+            <span class="demo-detail-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
   <!-- Self-hosted GSAP 3 + ScrollTrigger + Observer + Lenis Smooth Scroll -->
   <script defer src="assets/js/vendor/gsap.min.js?v=3.12.7"></script>
   <script defer src="assets/js/vendor/ScrollTrigger.min.js?v=3.12.7"></script>
@@ -470,7 +616,8 @@
   <script defer src="assets/js/vendor/lenis.min.js?v=1.1.18"></script>
 
   <!-- Data & Application Engine -->
-  <script defer src="assets/js/data.js?v=202604"></script>
-  <script defer src="assets/js/app.js?v=202605"></script>
+  <script defer src="assets/js/data.js?v=202614"></script>
+  <script defer src="assets/js/demos-data.js?v=202614"></script>
+  <script defer src="assets/js/app.js?v=202614"></script>
 </body>
 </html>

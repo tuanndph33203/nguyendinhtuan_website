@@ -24,6 +24,8 @@
 
   let lenisInstance = null;
   const marqueeTweens = [];
+  let videoModalOpen = false;
+  let resumeSpiralAfterModal = null;
 
   /* ------------------------------------------------------------------------
      1. DOM Renderers
@@ -43,7 +45,7 @@
     container.innerHTML = works
       .map(
         (w) => `
-      <li class="toc-item relative pb-3">
+      <li class="toc-item relative pb-2 lg:pb-3">
         <button type="button" ${w.company ? `data-work-id="${escapeHtml(w.id)}"` : `data-story-id="${escapeHtml(w.id)}"`}
           class="w-full flex items-baseline justify-between gap-4 text-left text-sm lg:text-base cursor-pointer group hover:text-[var(--theme-primary-aa)] transition-colors">
           <span class="font-mono-tech text-xs text-[var(--ink-muted)] w-10 shrink-0">${escapeHtml(w.index)}</span>
@@ -85,12 +87,12 @@
               <span class="px-2 py-0.5 rounded-[3px] font-mono-tech text-[11px] tracking-[0.06em] uppercase text-[var(--theme-primary-on)]"
                     style="background-color: ${escapeHtml(lead.topicColor)};">${escapeHtml(lead.topic)}</span>
             </div>
-            <h3 class="text-[clamp(2rem,3.6vw,4.25rem)] font-normal leading-[1.02] tracking-[-0.03em] mb-4">
+            <h3 class="text-[clamp(1.625rem,3.4vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] mb-4">
               <button type="button" data-story-id="${escapeHtml(lead.id)}" class="text-left cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors">
                 ${escapeHtml(lead.title)}
               </button>
             </h3>
-            <p class="text-[15px] lg:text-base leading-relaxed text-[var(--ink-body)] max-w-md">
+            <p class="text-[var(--text-p)] leading-relaxed text-[var(--ink-body)] max-w-md">
               ${escapeHtml(lead.excerpt)}
             </p>
             ${renderHighlights(lead.highlights, false)}
@@ -122,19 +124,19 @@
         (s) => `
       <article class="story-row-grid js-story-row border-b border-[var(--ink-primary)]">
         <span class="hairline-y js-draw-vline" aria-hidden="true"></span>
-        <div class="min-w-0 py-7 lg:py-9 lg:pr-7 flex flex-col gap-3.5">
+        <div class="min-w-0 pt-5 pb-3 lg:py-9 lg:pr-7 flex flex-col gap-3">
           <div class="flex items-baseline justify-between gap-3 whitespace-nowrap">
             <span class="text-2xl lg:text-3xl font-normal leading-none tracking-tight">${escapeHtml(s.index)}</span>
             <span class="font-mono-tech text-xs lg:text-sm text-[var(--ink-muted)]">${escapeHtml(s.readTimeLower)}</span>
           </div>
-          <button type="button" data-story-id="${escapeHtml(s.id)}" class="block w-full max-w-[340px] lg:max-w-none aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-subtle)] cursor-pointer group">
+          <button type="button" data-story-id="${escapeHtml(s.id)}" class="block w-full aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border-subtle)] cursor-pointer group">
             <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.imageAlt)}" class="story-media-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
           </button>
         </div>
 
-        <div class="min-w-0 py-7 lg:py-9 lg:pl-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div class="min-w-0 flex flex-col justify-between h-full gap-5">
-            <h3 class="text-[clamp(1.5rem,2.3vw,2.65rem)] font-normal leading-[1.08] tracking-[-0.025em]">
+        <div class="min-w-0 pt-1 pb-6 lg:py-9 lg:pl-8 grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6 items-start">
+          <div class="min-w-0 flex flex-col justify-between h-full gap-2.5 md:gap-5">
+            <h3 class="text-[var(--text-h3)] font-normal leading-[1.15] tracking-[-0.025em]">
               <button type="button" data-story-id="${escapeHtml(s.id)}" class="text-left cursor-pointer hover:text-[var(--theme-primary-aa)] transition-colors">
                 ${escapeHtml(s.title)}
               </button>
@@ -147,7 +149,7 @@
 
           <div class="min-w-0 flex flex-col justify-between h-full gap-4">
             <div>
-              <p class="text-[15px] leading-relaxed text-[var(--ink-body)]">
+              <p class="text-[var(--text-p)] leading-relaxed text-[var(--ink-body)]">
                 ${escapeHtml(s.excerpt)}
               </p>
               ${renderHighlights(s.highlights, true)}
@@ -170,17 +172,31 @@
     const grid = document.getElementById('topics-grid');
     if (!grid) return;
     grid.innerHTML = DATA.topics
-      .map(
-        (t) => `
+      .map((t) => {
+        const phrases = String(t.count || '')
+          .split(' · ')
+          .map((p) => p.trim())
+          .filter(Boolean);
+        const subHtml = phrases
+          .map((phrase, idx) => {
+            const cls = phrase.length <= 16 ? 'topic-phrase inline-flex items-center gap-1' : 'inline';
+            const dot =
+              idx === 0
+                ? `<span class="topic-dot w-2 h-2 rounded-full inline-block shrink-0" style="background-color: ${escapeHtml(t.dot)};"></span>`
+                : '';
+            const sep = idx > 0 ? '<span class="opacity-60" aria-hidden="true">·</span>' : '';
+            return `${sep}<span class="${cls}">${dot}<span>${escapeHtml(phrase)}</span></span>`;
+          })
+          .join('');
+        return `
       <button type="button" class="topic-cell ${escapeHtml(t.cls)}" data-topic-filter="${escapeHtml(t.key)}" aria-pressed="false">
         <span class="topic-arrow" aria-hidden="true">↗</span>
-        <span class="topic-cell-label text-[clamp(1.5rem,2.1vw,2.5rem)] font-normal tracking-[-0.025em] leading-tight">${escapeHtml(t.key)}</span>
-        <span class="mt-2 inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.08em] uppercase opacity-80">
-          <span class="topic-dot w-2 h-2 rounded-full inline-block" style="background-color: ${escapeHtml(t.dot)};"></span>
-          <span>${escapeHtml(t.count)}</span>
+        <span class="topic-cell-label text-[clamp(1rem,3.8vw,1.25rem)] md:text-[clamp(1.5rem,2.1vw,2.5rem)] font-normal tracking-[-0.025em] leading-tight">${escapeHtml(t.key)}</span>
+        <span class="topic-sub mt-1.5 md:mt-2 inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 font-mono-tech uppercase opacity-80">
+          ${subHtml}
         </span>
-      </button>`
-      )
+      </button>`;
+      })
       .join('');
   }
 
@@ -230,19 +246,24 @@
           <span class="font-mono-tech text-[10px] lg:text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)]">${escapeHtml(issue.date)}</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 flex-1 min-h-0">
-          <div class="sm:col-span-6 relative rounded-lg overflow-hidden min-h-[210px] bg-[var(--theme-dark)] border border-[var(--border-subtle)]">
-            <img src="${escapeHtml(issue.image)}" alt="${escapeHtml(issue.title)}" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
-            <div class="archive-bar-dark pointer-events-none absolute inset-x-3 bottom-7 h-5 lg:h-7 bg-[var(--theme-dark)] rounded-sm"></div>
-            <div class="archive-bar-accent pointer-events-none absolute left-3 right-7 bottom-3 h-4 lg:h-6 rounded-sm" style="background-color: ${escapeHtml(issue.accentColor)};"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 flex-1 min-h-0">
+          <div class="grid ${issue.coverSecondary ? 'grid-cols-2' : 'grid-cols-1'} gap-2 sm:contents">
+            <div class="sm:col-span-6 relative rounded-lg overflow-hidden aspect-[16/10] sm:aspect-auto sm:min-h-[210px] bg-[var(--theme-dark)] border border-[var(--border-subtle)]">
+              <img src="${escapeHtml(issue.image)}" alt="${escapeHtml(issue.title)}" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
+              <div class="hidden sm:block archive-bar-dark pointer-events-none absolute inset-x-3 bottom-7 h-5 lg:h-7 bg-[var(--theme-dark)] rounded-sm"></div>
+              <div class="hidden sm:block archive-bar-accent pointer-events-none absolute left-3 right-7 bottom-3 h-4 lg:h-6 rounded-sm" style="background-color: ${escapeHtml(issue.accentColor)};"></div>
+            </div>
+            ${issue.coverSecondary ? `<div class="sm:hidden rounded-lg overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-stone)]">
+              <img src="${escapeHtml(issue.coverSecondary)}" alt="${escapeHtml(issue.title)} preview" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
+            </div>` : ''}
           </div>
 
-          <div class="sm:col-span-6 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              ${issue.coverSecondary ? `<div class="rounded-md overflow-hidden aspect-[16/9] border border-[var(--border-subtle)] bg-[var(--bg-stone)]">
+          <div class="sm:col-span-6 flex flex-col justify-between gap-2.5 sm:gap-3">
+            <div class="space-y-2 sm:space-y-2.5">
+              ${issue.coverSecondary ? `<div class="hidden sm:block rounded-md overflow-hidden aspect-[16/9] border border-[var(--border-subtle)] bg-[var(--bg-stone)]">
                 <img src="${escapeHtml(issue.coverSecondary)}" alt="${escapeHtml(issue.title)} preview" class="archive-cover-img w-full h-full object-cover pointer-events-none" loading="lazy" decoding="async" />
               </div>` : ''}
-              <p class="text-[13px] lg:text-sm leading-relaxed text-[var(--ink-body)]">${escapeHtml(issue.summary)}</p>
+              <p class="text-xs sm:text-[13px] lg:text-sm leading-relaxed text-[var(--ink-body)]">${escapeHtml(issue.summary)}</p>
               <ul class="space-y-1 text-xs text-[var(--ink-muted)]">
                 ${(issue.highlights || [])
                   .slice(0, 2)
@@ -884,7 +905,7 @@
     });
 
     function tick() {
-      if (!isDesktop3D || !isStageVisible) {
+      if (!isDesktop3D || !isStageVisible || videoModalOpen) {
         rafId = null;
         return;
       }
@@ -926,6 +947,9 @@
       }
       rafId = requestAnimationFrame(tick);
     }
+    resumeSpiralAfterModal = () => {
+      if (isDesktop3D && isStageVisible && !videoModalOpen) startTick();
+    };
     if (isDesktop3D && isStageVisible) startTick();
   }
 
@@ -1234,7 +1258,7 @@
     openModal(
       `DỰ ÁN ${story.index} · ${story.topic.toUpperCase()} · ${story.readTime}`,
       `
-      <h2 id="modal-title" class="text-3xl lg:text-5xl font-normal tracking-[-0.03em] leading-tight mb-4">${escapeHtml(story.title)}</h2>
+      <h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] font-normal tracking-[-0.03em] leading-tight mb-4">${escapeHtml(story.title)}</h2>
       <p class="font-mono-tech text-xs text-[var(--ink-muted)] mb-6">${escapeHtml(story.credits)}</p>
       <img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.imageAlt)}" class="story-media-img w-full aspect-video object-cover rounded-lg mb-6" />
       <p class="text-lg lg:text-xl font-medium leading-snug mb-6 border-l-2 border-[var(--theme-primary)] pl-4">${escapeHtml(story.excerpt)}</p>
@@ -1258,7 +1282,7 @@
         <span class="px-2.5 py-0.5 rounded-[3px] font-mono-tech text-[11px] uppercase bg-[var(--theme-dark)] text-[var(--theme-dark-on)]">${escapeHtml(work.domain)}</span>
         <span class="font-mono-tech text-xs uppercase text-[var(--theme-primary-aa)]">${escapeHtml(work.periodFull)}</span>
       </div>
-      <h2 id="modal-title" class="text-3xl lg:text-5xl font-normal tracking-[-0.03em] leading-tight mb-2">${escapeHtml(work.company)}</h2>
+      <h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] font-normal tracking-[-0.03em] leading-tight mb-2">${escapeHtml(work.company)}</h2>
       <p class="font-mono-tech text-xs text-[var(--ink-muted)] mb-6">${escapeHtml(work.role)}</p>
       <img src="${escapeHtml(work.image)}" alt="${escapeHtml(work.company)}" class="story-media-img w-full aspect-video object-cover rounded-lg mb-6" />
       <p class="text-base lg:text-lg leading-relaxed text-[var(--ink-body)] mb-5">${escapeHtml(work.summary)}</p>
@@ -1273,7 +1297,7 @@
     openModal(
       `${item.topic.toUpperCase()} · ${item.readTime}`,
       `
-      <h2 id="modal-title" class="text-3xl lg:text-4xl font-normal tracking-[-0.03em] leading-tight mb-4">${escapeHtml(item.title)}</h2>
+      <h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] font-normal tracking-[-0.03em] leading-tight mb-4">${escapeHtml(item.title)}</h2>
       <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="story-media-img w-full max-h-[360px] object-cover rounded-lg mb-6" />
       <p class="text-lg leading-relaxed text-[var(--ink-body)] mb-4">${escapeHtml(item.excerpt)}</p>
       <p class="font-mono-tech text-xs tracking-[0.06em] uppercase text-[var(--ink-muted)]">Nguyễn Đình Tuân (@tunawebdev) · github.com/tuanndph33203</p>
@@ -1295,7 +1319,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <img src="${escapeHtml(issue.image)}" alt="${escapeHtml(issue.title)}" class="story-media-img w-full aspect-[3/4] object-cover rounded-lg" />
         <div>
-          <h2 id="modal-title" class="text-3xl lg:text-4xl font-normal tracking-[-0.03em] mb-2">${escapeHtml(issue.title)}</h2>
+          <h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] font-normal tracking-[-0.03em] mb-2">${escapeHtml(issue.title)}</h2>
           ${roleLine}
           <p class="text-base leading-relaxed text-[var(--ink-body)] mb-5">${escapeHtml(issue.summary)}</p>
           <p class="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mb-2">TRÁCH NHIỆM CHÍNH</p>
@@ -1349,7 +1373,7 @@
           .join('');
         openModal(
           'TÓM TẮT CV 2026 · NGUYỄN ĐÌNH TUÂN',
-          `<h2 id="modal-title" class="text-3xl mb-2">Dự Án &amp; Hành Trình Phát Triển (2024 – 2026)</h2>
+          `<h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] mb-2">Dự Án &amp; Hành Trình Phát Triển (2024 – 2026)</h2>
            <p class="font-mono-tech text-xs text-[var(--ink-muted)] mb-5">3+ năm làm Web &amp; Phần mềm tự động · ĐH GTVT UTC (GPA 3.51/4.0) · 750 TOEIC</p>
            ${rows}
            <div class="mt-6 flex flex-wrap gap-3">
@@ -1379,7 +1403,7 @@
       privacyBtn.addEventListener('click', () => {
         openModal(
           'HỒ SƠ CÁ NHÂN · NGUYỄN ĐÌNH TUÂN',
-          `<h2 id="modal-title" class="text-3xl mb-3">Phát triển Website &amp; Giải pháp Tự động hóa</h2>
+          `<h2 id="modal-title" class="text-[clamp(1.375rem,2.8vw,2.75rem)] mb-3">Phát triển Website &amp; Giải pháp Tự động hóa</h2>
            <p class="font-mono-tech text-xs uppercase text-[var(--theme-primary-aa)] mb-5">CẦU GIẤY, HÀ NỘI · 0369 966 301 · NGUYENDINHTUAN22824@GMAIL.COM</p>
            <div class="space-y-3 text-sm leading-relaxed text-[var(--ink-body)] mb-6">
              <p><strong>Giới thiệu ngắn:</strong> Hơn 3 năm kinh nghiệm thiết kế giao diện Website chuyên nghiệp và phát triển các phần mềm tự động hóa giúp doanh nghiệp tiết kiệm thời gian vận hành (ZaloCRM, CapCutAPI Studio, Trợ lý AI).</p>
@@ -1546,6 +1570,424 @@
   }
 
   /* ------------------------------------------------------------------------
+     8b. 47 Motdes-Style Video Gallery (+8 pagination, hover-play, cinema lightbox)
+     ------------------------------------------------------------------------ */
+  function setupWebDemosShowcase() {
+    const demos = Array.isArray(window.PORTFOLIO_DEMOS) ? window.PORTFOLIO_DEMOS : [];
+    const grid = document.getElementById('web-demos-grid');
+    const filterBar = document.getElementById('demos-filter-bar');
+    const searchInput = document.getElementById('demos-search-input');
+    const countLabel = document.getElementById('demos-count-label');
+    const loadMoreBtn = document.getElementById('demos-load-more-btn');
+    const collapseBtn = document.getElementById('demos-collapse-btn');
+
+    const modal = document.getElementById('demo-preview-modal');
+    const idxEl = document.getElementById('demo-preview-index');
+    const titleEl = document.getElementById('demo-preview-title');
+    const catEl = document.getElementById('demo-preview-cat');
+    const summaryEl = document.getElementById('demo-preview-summary');
+    const prevBtn = document.getElementById('demo-preview-prev');
+    const nextBtn = document.getElementById('demo-preview-next');
+    const fullscreenBtn = document.getElementById('demo-preview-fullscreen');
+    const inquireBtn = document.getElementById('demo-preview-inquire');
+    const likeBtn = document.getElementById('demo-preview-like');
+    const shareBtn = document.getElementById('demo-preview-share');
+    const quoteBtn = document.getElementById('demo-preview-quote');
+    const closeBtn = document.getElementById('demo-preview-close');
+    const videoEl = document.getElementById('demo-preview-video');
+
+    if (!grid || !demos.length) return;
+
+    const LIKES_KEY = 'portfolio_demo_likes';
+    const finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    let activeCat = 'ALL';
+    let searchQuery = '';
+    let pageCount = 1;
+    let currentDemo = null;
+    let activeHoverVid = null;
+    let hoverTimer = null;
+    let hoveredSlug = null;
+    let shareResetTimer = null;
+
+    function getGridColumns() {
+      const tpl = (window.getComputedStyle(grid).gridTemplateColumns || '').trim();
+      if (tpl && tpl !== 'none') {
+        const count = tpl.split(/\s+/).filter(Boolean).length;
+        if (count >= 1) return count;
+      }
+      const w = window.innerWidth;
+      if (w >= 1024) return 5;
+      if (w >= 768) return 3;
+      return 2;
+    }
+
+    function getPageSize() {
+      return getGridColumns() * 2;
+    }
+
+    let lastCols = getGridColumns();
+
+    function loadLikes() {
+      try {
+        const raw = localStorage.getItem(LIKES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let likedSlugs = loadLikes();
+
+    function syncLikeButton(slug) {
+      if (!likeBtn) return;
+      const liked = likedSlugs.includes(slug);
+      likeBtn.classList.toggle('is-liked', liked);
+      likeBtn.setAttribute('aria-pressed', String(liked));
+      likeBtn.textContent = liked ? '♥' : '♡';
+    }
+
+    function stopHoverVideo() {
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      hoveredSlug = null;
+      if (!activeHoverVid) return;
+      try {
+        activeHoverVid.pause();
+        activeHoverVid.removeAttribute('src');
+        activeHoverVid.load();
+      } catch (e) {}
+      if (activeHoverVid.parentNode) activeHoverVid.parentNode.removeChild(activeHoverVid);
+      activeHoverVid = null;
+    }
+
+    function getFiltered() {
+      const q = searchQuery.trim().toLowerCase();
+      return demos.filter((d) => {
+        if (activeCat !== 'ALL' && d.category !== activeCat) return false;
+        if (!q) return true;
+        const hay = `${d.index} ${d.slug} ${d.title} ${d.category} ${(d.tags || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderGrid() {
+      stopHoverVideo();
+      const list = getFiltered();
+      const pageSize = getPageSize();
+      const shownCount = Math.min(list.length, pageCount * pageSize);
+      const visible = list.slice(0, shownCount);
+
+      if (!visible.length) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center border border-dashed border-[var(--border-muted)] rounded-xl font-mono-tech text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">Không tìm thấy mẫu giao diện phù hợp.</div>`;
+      } else {
+        grid.innerHTML = visible
+          .map(
+            (d) => `
+          <article class="demo-card group" data-demo-slug="${escapeHtml(d.slug)}" tabindex="0" role="button" aria-label="Xem video demo #${escapeHtml(d.index)} ${escapeHtml(d.title)}">
+            <div class="demo-card__thumb">
+              <img src="${escapeHtml(d.thumb)}" alt="Xem trước ${escapeHtml(d.title)}" loading="lazy" decoding="async" />
+              <span class="demo-play-pill" aria-hidden="true">▶</span>
+              <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/75 text-white font-mono-tech text-[10px] tracking-[0.06em]">#${escapeHtml(d.index)}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 px-0.5">
+              <h3 class="text-xs sm:text-sm font-medium leading-snug tracking-tight truncate group-hover:text-[var(--theme-primary-aa)] transition-colors">${escapeHtml(d.title)}</h3>
+              <span class="hidden sm:inline font-mono-tech text-[9px] tracking-[0.05em] uppercase text-[var(--ink-muted)] shrink-0">${escapeHtml(d.category)}</span>
+            </div>
+          </article>`
+          )
+          .join('');
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `HIỂN THỊ ${shownCount} / ${list.length} MẪU`;
+      }
+
+      const remaining = Math.max(0, list.length - shownCount);
+      if (loadMoreBtn) {
+        if (remaining > 0) {
+          loadMoreBtn.style.display = '';
+          const step = Math.min(pageSize, remaining);
+          const span = loadMoreBtn.querySelector('span');
+          if (span) span.textContent = `Hiển thị thêm ${step} mẫu (còn ${remaining}) ↓`;
+        } else {
+          loadMoreBtn.style.display = 'none';
+        }
+      }
+
+      if (collapseBtn) {
+        collapseBtn.style.display = shownCount > pageSize ? 'inline-flex' : 'none';
+        const cSpan = collapseBtn.querySelector('span');
+        if (cSpan) cSpan.textContent = `Thu gọn về ${pageSize} mẫu ↑`;
+      }
+    }
+
+    function openDemoPreview(slug) {
+      stopHoverVideo();
+      const demo = demos.find((x) => x.slug === slug);
+      if (!demo || !modal || !videoEl) return;
+      videoModalOpen = true;
+      marqueeTweens.forEach((tw) => tw.pause());
+      currentDemo = demo;
+      if (idxEl) idxEl.textContent = `#${demo.index}`;
+      if (titleEl) titleEl.textContent = demo.title;
+      if (catEl) catEl.textContent = `Thiết kế Web · ${demo.category}`;
+      if (summaryEl) summaryEl.textContent = demo.summary || '';
+      syncLikeButton(demo.slug);
+      videoEl.poster = demo.thumb;
+      videoEl.src = demo.videoUrl;
+      videoEl.currentTime = 0;
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      if (lenisInstance) lenisInstance.stop();
+    }
+
+    function stepModalVideo(dir) {
+      const list = getFiltered();
+      if (!list.length || !currentDemo) return;
+      const curIdx = list.findIndex((x) => x.slug === currentDemo.slug);
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + dir + list.length) % list.length;
+      openDemoPreview(list[nextIdx].slug);
+    }
+
+    function closeDemoPreview() {
+      if (!modal) return;
+      videoModalOpen = false;
+      modal.classList.remove('is-open');
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.removeAttribute('poster');
+        videoEl.load();
+      }
+      document.body.style.overflow = '';
+      if (lenisInstance && !reducedMotion) lenisInstance.start();
+      if (!reducedMotion) {
+        marqueeTweens.forEach((tw) => tw.resume());
+      }
+      if (resumeSpiralAfterModal) resumeSpiralAfterModal();
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+
+    if (finePointer) {
+      grid.addEventListener('pointerover', (e) => {
+        if (videoModalOpen) return;
+        const card = e.target.closest('[data-demo-slug]');
+        if (!card || !grid.contains(card)) return;
+        const related = e.relatedTarget;
+        if (related && card.contains(related)) return;
+        const slug = card.getAttribute('data-demo-slug');
+        const demo = demos.find((x) => x.slug === slug);
+        const thumb = card.querySelector('.demo-card__thumb');
+        if (!demo || !thumb) return;
+        stopHoverVideo();
+        hoveredSlug = slug;
+        hoverTimer = setTimeout(() => {
+          hoverTimer = null;
+          if (videoModalOpen || hoveredSlug !== slug || !card.isConnected) return;
+          const hv = document.createElement('video');
+          hv.className = 'demo-card__hover-vid';
+          hv.muted = true;
+          hv.loop = true;
+          hv.playsInline = true;
+          hv.preload = 'auto';
+          hv.setAttribute('aria-hidden', 'true');
+          hv.src = demo.hoverVideoUrl || demo.videoUrl;
+          const reveal = () => hv.classList.add('is-playing');
+          hv.addEventListener('playing', reveal, { once: true });
+          hv.addEventListener('loadeddata', reveal, { once: true });
+          thumb.appendChild(hv);
+          activeHoverVid = hv;
+          const pp = hv.play();
+          if (pp && typeof pp.catch === 'function') pp.catch(() => {});
+        }, 150);
+      });
+
+      grid.addEventListener('pointerout', (e) => {
+        const card = e.target.closest('[data-demo-slug]');
+        if (!card) return;
+        const related = e.relatedTarget;
+        if (related && card.contains(related)) return;
+        stopHoverVideo();
+      });
+
+      window.addEventListener('wheel', stopHoverVideo, { passive: true });
+    }
+
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-demo-slug]');
+      if (card) openDemoPreview(card.getAttribute('data-demo-slug'));
+    });
+
+    grid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('[data-demo-slug]');
+      if (card) {
+        e.preventDefault();
+        openDemoPreview(card.getAttribute('data-demo-slug'));
+      }
+    });
+
+    if (filterBar) {
+      filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-demo-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-demo-cat') || 'ALL';
+        pageCount = 1;
+        filterBar.querySelectorAll('[data-demo-cat]').forEach((b) => {
+          const active = b.getAttribute('data-demo-cat') === activeCat;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        renderGrid();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value || '';
+        pageCount = 1;
+        renderGrid();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        pageCount += 1;
+        renderGrid();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => {
+        pageCount = 1;
+        renderGrid();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      const cols = getGridColumns();
+      if (cols !== lastCols) {
+        lastCols = cols;
+        renderGrid();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      }
+    });
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || !e.target.closest('.demo-stage-card, .demo-detail-panel')) {
+          closeDemoPreview();
+        }
+      });
+    }
+    if (prevBtn) prevBtn.addEventListener('click', () => stepModalVideo(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepModalVideo(1));
+    if (closeBtn) closeBtn.addEventListener('click', closeDemoPreview);
+
+    if (fullscreenBtn && videoEl) {
+      fullscreenBtn.addEventListener('click', () => {
+        try {
+          if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+          else if (videoEl.webkitRequestFullscreen) videoEl.webkitRequestFullscreen();
+        } catch (e) {}
+      });
+    }
+
+    if (likeBtn) {
+      likeBtn.addEventListener('click', () => {
+        if (!currentDemo) return;
+        const slug = currentDemo.slug;
+        if (likedSlugs.includes(slug)) {
+          likedSlugs = likedSlugs.filter((s) => s !== slug);
+        } else {
+          likedSlugs = [...likedSlugs, slug];
+        }
+        try {
+          localStorage.setItem(LIKES_KEY, JSON.stringify(likedSlugs));
+        } catch (e) {}
+        syncLikeButton(slug);
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (!currentDemo) return;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?demo=${encodeURIComponent(currentDemo.slug)}#web-demos`;
+        const showCopied = () => {
+          shareBtn.textContent = '✓ Đã chép link';
+          clearTimeout(shareResetTimer);
+          shareResetTimer = setTimeout(() => {
+            shareBtn.textContent = '🔗 Chia sẻ';
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(showCopied).catch(() => {
+            showCopied();
+          });
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = shareUrl;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(tmp);
+          showCopied();
+        }
+      });
+    }
+
+    function handleDemoInquiry() {
+      const selected = currentDemo;
+      closeDemoPreview();
+      const target = document.getElementById('newsletter');
+      const emailInput = document.getElementById('newsletter-email');
+      const statusEl = document.getElementById('newsletter-status');
+      if (target) {
+        if (lenisInstance && !reducedMotion) lenisInstance.scrollTo(target);
+        else target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      if (statusEl && selected) {
+        statusEl.textContent = `BẠN ĐANG QUAN TÂM MẪU #${selected.index} — ${selected.title.toUpperCase()}. ĐỂ LẠI EMAIL ĐỂ NHẬN TƯ VẤN.`;
+        statusEl.style.color = 'var(--theme-primary-aa)';
+      }
+      setTimeout(() => emailInput && emailInput.focus(), 420);
+    }
+
+    if (inquireBtn) inquireBtn.addEventListener('click', handleDemoInquiry);
+    if (quoteBtn) quoteBtn.addEventListener('click', handleDemoInquiry);
+
+    window.addEventListener('keydown', (e) => {
+      if (!modal || !modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeDemoPreview();
+      else if (e.key === 'ArrowLeft') stepModalVideo(-1);
+      else if (e.key === 'ArrowRight') stepModalVideo(1);
+    });
+
+    renderGrid();
+
+    try {
+      const paramSlug = new URLSearchParams(window.location.search).get('demo');
+      if (paramSlug && demos.some((x) => x.slug === paramSlug)) {
+        openDemoPreview(paramSlug);
+      }
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------------
      9. Boot Sequence
      ------------------------------------------------------------------------ */
   setupThemeSwitcher();
@@ -1555,6 +1997,7 @@
   renderSpiralCards();
   renderArchive();
   renderFooterStrip();
+  setupWebDemosShowcase();
 
   runPreloader();
   setupMarquees();
