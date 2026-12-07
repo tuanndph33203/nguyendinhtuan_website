@@ -174,7 +174,6 @@ blockquote {
 
 .line-inner {
   display: block;
-  will-change: transform;
 }
 
 .nav-link {
@@ -235,7 +234,6 @@ blockquote {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  will-change: transform, opacity;
 }
 
 .preloader.is-done {
@@ -249,7 +247,6 @@ blockquote {
   display: grid;
   grid-template-columns: 35fr 33fr 32fr;
   transform-origin: left center;
-  will-change: transform;
 }
 
 /* --------------------------------------------------------------------------
@@ -285,7 +282,6 @@ blockquote {
   align-items: center;
   justify-content: space-between;
   padding-inline: 0.75rem;
-  will-change: clip-path;
 }
 
 @media (min-width: 480px) {
@@ -370,12 +366,9 @@ blockquote {
   }
 }
 
-.hero-photo-reveal {
-  will-change: clip-path;
-}
-
+.hero-photo-reveal,
 .hero-frame-part {
-  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 @media (min-width: 1024px) {
@@ -408,7 +401,6 @@ blockquote {
   height: 1px;
   background-color: var(--ink-primary);
   transform-origin: left center;
-  will-change: transform;
 }
 
 .hairline-y {
@@ -453,7 +445,6 @@ blockquote {
     width: 1px;
     background-color: var(--ink-primary);
     transform-origin: top center;
-    will-change: transform;
   }
 }
 
@@ -494,6 +485,7 @@ blockquote {
   animation: marquee-scroll 28s linear infinite;
 }
 
+.marquee-band.is-offscreen .marquee-track.is-css-marquee,
 .marquee-band:hover .marquee-track.is-css-marquee {
   animation-play-state: paused;
 }
@@ -732,8 +724,17 @@ blockquote {
     max-width: none;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    will-change: transform;
     transition: none;
+  }
+
+  .spiral-stage:not(.is-3d-active) .spiral-drum {
+    padding-block: 1.5rem 2rem;
+  }
+
+  .spiral-stage:not(.is-3d-active) .spiral-card {
+    flex: 0 0 280px;
+    max-width: 280px;
+    height: 230px;
   }
 }
 
@@ -757,7 +758,6 @@ blockquote {
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
-  will-change: transform;
 }
 
 .archive-track.is-dragging {
@@ -879,7 +879,6 @@ blockquote {
   letter-spacing: 0.08em;
   color: var(--bg-paper);
   background-color: var(--cursor-bg);
-  backdrop-filter: blur(6px);
   transition: opacity 160ms ease, background-color 180ms ease, transform 160ms ease;
   white-space: nowrap;
   transform: translate(-50%, -135%);
@@ -952,8 +951,7 @@ blockquote {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background-color: var(--modal-scrim);
-  backdrop-filter: blur(4px);
+  background-color: rgba(15, 23, 42, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -966,6 +964,26 @@ blockquote {
 .modal-backdrop.is-open {
   opacity: 1;
   pointer-events: auto;
+}
+
+#topics,
+#web-demos,
+#archive {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+html.perf-lite #hero-photo-img,
+html.perf-lite .story-media-img {
+  filter: none !important;
+}
+
+html.perf-lite .floating-cursor {
+  display: none !important;
+}
+
+html.perf-lite .spiral-drum {
+  scroll-behavior: smooth;
 }
 
 html.reduce-motion {

@@ -16,16 +16,104 @@
   }
 
   /* ------------------------------------------------------------------------
-     Motion Preference State (Default ON so desktop/Windows showcase full motion;
-     user can toggle REDUCED anytime via Footer button)
+     Adaptive Performance State (auto / high / lite / off)
+     - Auto detects weak CPU/RAM, Save-Data, or software WebGL renderer + live FPS watchdog
+     - Users can cycle anytime via Footer button or ?perf=high|lite|off
      ------------------------------------------------------------------------ */
-  let reducedMotion = localStorage.getItem('margin_motion') === 'reduced';
-  document.documentElement.classList.toggle('reduce-motion', reducedMotion);
+  const PERF_KEY = 'margin_perf_mode';
+  const VALID_PREF_MODES = ['auto', 'high', 'lite', 'off'];
+
+  function readSavedPrefMode() {
+    try {
+      const qp = new URLSearchParams(window.location.search).get('perf');
+      if (VALID_PREF_MODES.includes(qp)) return qp;
+      const saved = localStorage.getItem(PERF_KEY);
+      if (VALID_PREF_MODES.includes(saved)) return saved;
+      if (localStorage.getItem('margin_motion') === 'reduced') return 'off';
+    } catch (e) {}
+    return 'auto';
+  }
+
+  function detectHardwareTier() {
+    try {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.saveData) return 'lite';
+      if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) {
+        return 'lite';
+      }
+      if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory > 0 && navigator.deviceMemory <= 4) {
+        return 'lite';
+      }
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return 'lite';
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        const renderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        if (/swiftshader|llvmpipe|software|basic render|mesa offscreen/i.test(renderer)) {
+          return 'lite';
+        }
+      }
+    } catch (e) {}
+    return 'high';
+  }
+
+  const hardwareTier = detectHardwareTier();
+  let prefMode = readSavedPrefMode();
+  let perfTier = prefMode === 'high' ? 'high' : prefMode === 'lite' || prefMode === 'off' ? 'lite' : hardwareTier;
+  let reducedMotion = prefMode === 'off';
+
+  function syncRootPerfClasses() {
+    const root = document.documentElement;
+    root.dataset.perf = perfTier;
+    root.dataset.perfPref = prefMode;
+    root.classList.toggle('perf-lite', perfTier === 'lite');
+    root.classList.toggle('reduce-motion', reducedMotion);
+  }
+  syncRootPerfClasses();
 
   let lenisInstance = null;
+  let lenisTickerCb = null;
+  let lenisRafId = null;
   const marqueeTweens = [];
+  const marqueeControllers = [];
+  const heroScrubTweens = [];
   let videoModalOpen = false;
   let resumeSpiralAfterModal = null;
+  let refreshSpiralTier = null;
+  let initLenisFn = null;
+  let destroyLenisFn = null;
+  let syncMotionButtonFn = null;
+
+  function refreshMarqueesState() {
+    marqueeControllers.forEach((ctrl) => ctrl.sync());
+  }
+
+  function applyRuntimePerformance(nextPref, nextTier, savePref = false) {
+    prefMode = VALID_PREF_MODES.includes(nextPref) ? nextPref : 'auto';
+    reducedMotion = prefMode === 'off';
+    perfTier = nextTier === 'lite' || prefMode === 'lite' || reducedMotion ? 'lite' : nextTier === 'high' || prefMode === 'high' ? 'high' : hardwareTier;
+    if (savePref) {
+      try {
+        localStorage.setItem(PERF_KEY, prefMode);
+        localStorage.setItem('margin_motion', reducedMotion ? 'reduced' : 'full');
+      } catch (e) {}
+    }
+    syncRootPerfClasses();
+    if (perfTier === 'lite' || reducedMotion) {
+      if (destroyLenisFn) destroyLenisFn();
+      heroScrubTweens.forEach((tw) => {
+        if (tw && tw.scrollTrigger) tw.scrollTrigger.kill();
+        if (tw && tw.kill) tw.kill();
+      });
+      heroScrubTweens.length = 0;
+    } else if (initLenisFn) {
+      initLenisFn();
+    }
+    refreshMarqueesState();
+    if (refreshSpiralTier) refreshSpiralTier();
+    if (syncMotionButtonFn) syncMotionButtonFn();
+  }
 
   /* ------------------------------------------------------------------------
      1. DOM Renderers
@@ -441,34 +529,106 @@
     const tracks = Array.from(document.querySelectorAll('.js-marquee-track'));
     if (!tracks.length) return;
 
-    if (!hasGSAP || reducedMotion) {
-      tracks.forEach((tr) => {
-        if (!reducedMotion) tr.classList.add('is-css-marquee');
-      });
-      return;
-    }
-
     tracks.forEach((tr, idx) => {
-      const tween = window.gsap.to(tr, {
-        xPercent: -50,
-        duration: idx === 0 ? 26 : 22,
-        ease: 'none',
-        repeat: -1,
-      });
-      marqueeTweens.push(tween);
-
       const band = tr.parentElement;
+      const ctrl = {
+        band,
+        track: tr,
+        tween: null,
+        inView: true,
+        hovered: false,
+        ensureTween() {
+          if (this.tween || !hasGSAP) return this.tween;
+          this.tween = window.gsap.to(this.track, {
+            xPercent: -50,
+            duration: idx === 0 ? 26 : 22,
+            ease: 'none',
+            repeat: -1,
+            paused: true,
+          });
+          marqueeTweens.push(this.tween);
+          return this.tween;
+        },
+        sync() {
+          const active = !reducedMotion && !videoModalOpen && this.inView && !this.hovered;
+          if (perfTier === 'high' && hasGSAP && !reducedMotion) {
+            this.track.classList.remove('is-css-marquee');
+            if (this.band) this.band.classList.remove('is-offscreen');
+            const tw = this.ensureTween();
+            if (tw) {
+              if (active) tw.play();
+              else tw.pause();
+            }
+          } else {
+            if (this.tween) {
+              this.tween.pause();
+              window.gsap.set(this.track, { clearProps: 'transform' });
+            }
+            if (!reducedMotion) {
+              this.track.classList.add('is-css-marquee');
+              if (this.band) this.band.classList.toggle('is-offscreen', !this.inView || videoModalOpen);
+            } else {
+              this.track.classList.remove('is-css-marquee');
+              if (this.band) this.band.classList.add('is-offscreen');
+            }
+          }
+        },
+      };
+
+      marqueeControllers.push(ctrl);
+
       if (band) {
-        band.addEventListener('pointerenter', () => tween.pause());
+        band.addEventListener('pointerenter', () => {
+          ctrl.hovered = true;
+          ctrl.sync();
+        });
         band.addEventListener('pointerleave', () => {
-          if (!reducedMotion) tween.play();
+          ctrl.hovered = false;
+          ctrl.sync();
         });
       }
+      ctrl.sync();
     });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const ctrl = marqueeControllers.find((c) => c.band === entry.target);
+            if (!ctrl) return;
+            ctrl.inView = Boolean(entry.isIntersecting);
+            ctrl.sync();
+          });
+        },
+        { rootMargin: '120px 0px' }
+      );
+      marqueeControllers.forEach((c) => c.band && io.observe(c.band));
+    }
   }
 
   function setupScrollEffects() {
-    if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+    function destroyLenis() {
+      if (lenisTickerCb && hasGSAP) {
+        window.gsap.ticker.remove(lenisTickerCb);
+        lenisTickerCb = null;
+      }
+      if (lenisRafId !== null) {
+        cancelAnimationFrame(lenisRafId);
+        lenisRafId = null;
+      }
+      if (lenisInstance) {
+        try {
+          lenisInstance.destroy();
+        } catch (e) {}
+        lenisInstance = null;
+      }
+    }
+
+    function initLenis() {
+      const isFinePointer = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+      if (lenisInstance || perfTier !== 'high' || reducedMotion || !isFinePointer || typeof window.Lenis === 'undefined') {
+        return;
+      }
       lenisInstance = new window.Lenis({
         duration: 0.9,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -481,7 +641,7 @@
         if (hasScrollTrigger) window.ScrollTrigger.update();
 
         // Velocity-reactive marquee speed boost (quantized direct update without per-frame tween churn)
-        if (hasGSAP && marqueeTweens.length) {
+        if (hasGSAP && perfTier === 'high' && marqueeTweens.length) {
           const boost = Math.min(2.6, 1 + Math.abs(e.velocity || 0) * 0.045);
           if (Math.abs(boost - lastBoost) > 0.08) {
             lastBoost = boost;
@@ -502,49 +662,64 @@
       });
 
       if (hasGSAP) {
-        window.gsap.ticker.add((time) => {
+        lenisTickerCb = (time) => {
           if (lenisInstance) lenisInstance.raf(time * 1000);
-        });
-        window.gsap.ticker.lagSmoothing(0);
+        };
+        window.gsap.ticker.add(lenisTickerCb);
+        window.gsap.ticker.lagSmoothing(500, 33);
       } else {
         const raf = (time) => {
-          if (lenisInstance) lenisInstance.raf(time);
-          requestAnimationFrame(raf);
+          if (!lenisInstance) {
+            lenisRafId = null;
+            return;
+          }
+          lenisInstance.raf(time);
+          lenisRafId = requestAnimationFrame(raf);
         };
-        requestAnimationFrame(raf);
+        lenisRafId = requestAnimationFrame(raf);
       }
     }
+
+    initLenisFn = initLenis;
+    destroyLenisFn = destroyLenis;
+    initLenis();
 
     if (hasGSAP && hasScrollTrigger && !reducedMotion) {
       const g = window.gsap;
 
-      // Hero Scroll Scrub: Photo Parallax + Watermark M
-      g.to('#hero-photo-img', {
-        yPercent: -6,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+      // Hero Scroll Scrub (disabled in lite tier to keep mobile & weak PCs locked at 60fps)
+      if (perfTier === 'high') {
+        heroScrubTweens.push(
+          g.to('#hero-photo-img', {
+            yPercent: -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          })
+        );
 
-      g.fromTo(
-        '#hero-watermark',
-        { opacity: 0, scale: 0.92 },
-        {
-          opacity: 1,
-          scale: 1.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+        heroScrubTweens.push(
+          g.fromTo(
+            '#hero-watermark',
+            { opacity: 0, scale: 0.92 },
+            {
+              opacity: 1,
+              scale: 1.06,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          )
+        );
+      }
 
       // Masked Section Headings
       document.querySelectorAll('.js-line-reveal').forEach((heading) => {
@@ -731,7 +906,7 @@
 
     function layoutSpiral() {
       const vw = window.innerWidth;
-      isDesktop3D = vw >= 768;
+      isDesktop3D = vw >= 768 && perfTier === 'high' && !reducedMotion;
       stage.classList.toggle('is-3d-active', isDesktop3D);
 
       if (!isDesktop3D) {
@@ -886,14 +1061,30 @@
       });
     }
 
-    // Keyboard & button spin
+    // Keyboard & button spin (falls back to smooth horizontal deck scroll in lite/2D mode)
     stage.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { targetRotY += 360 / COLS; startTick(); }
-      if (e.key === 'ArrowRight') { targetRotY -= 360 / COLS; startTick(); }
+      if (e.key === 'ArrowLeft') {
+        if (isDesktop3D) { targetRotY += 360 / COLS; startTick(); }
+        else drum.scrollBy({ left: -300, behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowRight') {
+        if (isDesktop3D) { targetRotY -= 360 / COLS; startTick(); }
+        else drum.scrollBy({ left: 300, behavior: 'smooth' });
+      }
     });
 
-    if (prevBtn) prevBtn.addEventListener('click', () => { targetRotY += 360 / COLS; startTick(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { targetRotY -= 360 / COLS; startTick(); });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (isDesktop3D) { targetRotY += 360 / COLS; startTick(); }
+        else drum.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (isDesktop3D) { targetRotY -= 360 / COLS; startTick(); }
+        else drum.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+    }
 
     // Card click opens modal (only if not dragged)
     cards.forEach((card) => {
@@ -949,6 +1140,11 @@
     }
     resumeSpiralAfterModal = () => {
       if (isDesktop3D && isStageVisible && !videoModalOpen) startTick();
+    };
+    refreshSpiralTier = () => {
+      layoutSpiral();
+      if (isDesktop3D && isStageVisible && !videoModalOpen) startTick();
+      else stopTick();
     };
     if (isDesktop3D && isStageVisible) startTick();
   }
@@ -1129,6 +1325,7 @@
     const moveY = hasGSAP ? window.gsap.quickTo(cursor, 'y', { duration: 0.22, ease: 'power3.out' }) : null;
 
     wrap.addEventListener('pointerenter', () => {
+      if (perfTier !== 'high' || reducedMotion) return;
       cursor.style.opacity = '1';
     });
 
@@ -1138,6 +1335,10 @@
     });
 
     wrap.addEventListener('pointermove', (e) => {
+      if (perfTier !== 'high' || reducedMotion) {
+        if (cursor.style.opacity !== '0') cursor.style.opacity = '0';
+        return;
+      }
       if (moveX && moveY) {
         moveX(e.clientX);
         moveY(e.clientY);
@@ -1426,29 +1627,32 @@
       });
     }
 
-    // Motion Toggle Button in Footer
+    // Performance Mode Toggle Button in Footer (auto -> lite -> off -> high)
     const motionBtn = document.getElementById('motion-toggle-btn');
     if (motionBtn) {
+      const MODE_CYCLE = ['auto', 'lite', 'off', 'high'];
       const syncMotionButton = () => {
-        motionBtn.textContent = reducedMotion ? 'HIỆU ỨNG: GIẢM' : 'HIỆU ỨNG: BẬT';
-        motionBtn.setAttribute('aria-pressed', String(reducedMotion));
+        let label = 'HIỆU NĂNG: TỰ ĐỘNG';
+        if (prefMode === 'auto') {
+          label = perfTier === 'lite' ? 'HIỆU NĂNG: TỰ ĐỘNG (NHẸ)' : 'HIỆU NĂNG: TỰ ĐỘNG (CAO)';
+        } else if (prefMode === 'high') {
+          label = 'HIỆU NĂNG: CAO';
+        } else if (prefMode === 'lite') {
+          label = 'HIỆU NĂNG: NHẸ';
+        } else {
+          label = 'HIỆU ỨNG: TẮT';
+        }
+        motionBtn.textContent = label;
+        motionBtn.setAttribute('aria-pressed', String(prefMode !== 'auto'));
       };
+      syncMotionButtonFn = syncMotionButton;
       syncMotionButton();
 
       motionBtn.addEventListener('click', () => {
-        reducedMotion = !reducedMotion;
-        localStorage.setItem('margin_motion', reducedMotion ? 'reduced' : 'full');
-        document.documentElement.classList.toggle('reduce-motion', reducedMotion);
-        syncMotionButton();
-
-        if (lenisInstance) {
-          if (reducedMotion) lenisInstance.stop();
-          else lenisInstance.start();
-        }
-        marqueeTweens.forEach((tw) => {
-          if (reducedMotion) tw.pause();
-          else tw.play();
-        });
+        const curIdx = MODE_CYCLE.indexOf(prefMode);
+        const nextPref = MODE_CYCLE[(curIdx + 1) % MODE_CYCLE.length];
+        const nextTier = nextPref === 'auto' ? hardwareTier : nextPref === 'high' ? 'high' : 'lite';
+        applyRuntimePerformance(nextPref, nextTier, true);
       });
     }
 
@@ -1729,7 +1933,7 @@
       const demo = demos.find((x) => x.slug === slug);
       if (!demo || !modal || !videoEl) return;
       videoModalOpen = true;
-      marqueeTweens.forEach((tw) => tw.pause());
+      refreshMarqueesState();
       currentDemo = demo;
       if (idxEl) idxEl.textContent = `#${demo.index}`;
       if (titleEl) titleEl.textContent = demo.title;
@@ -1766,9 +1970,7 @@
       }
       document.body.style.overflow = '';
       if (lenisInstance && !reducedMotion) lenisInstance.start();
-      if (!reducedMotion) {
-        marqueeTweens.forEach((tw) => tw.resume());
-      }
+      refreshMarqueesState();
       if (resumeSpiralAfterModal) resumeSpiralAfterModal();
     }
 
@@ -1778,7 +1980,7 @@
 
     if (finePointer) {
       grid.addEventListener('pointerover', (e) => {
-        if (videoModalOpen) return;
+        if (videoModalOpen || perfTier === 'lite' || reducedMotion) return;
         const card = e.target.closest('[data-demo-slug]');
         if (!card || !grid.contains(card)) return;
         const related = e.relatedTarget;
@@ -1987,6 +2189,44 @@
     } catch (e) {}
   }
 
+  function startPerfWatchdog() {
+    if (prefMode !== 'auto' || perfTier !== 'high' || reducedMotion) return;
+    setTimeout(() => {
+      if (prefMode !== 'auto' || perfTier !== 'high' || reducedMotion) return;
+      let slowWindows = 0;
+      function sampleWindow() {
+        if (prefMode !== 'auto' || perfTier !== 'high' || reducedMotion) return;
+        if (document.visibilityState !== 'visible') {
+          setTimeout(sampleWindow, 1200);
+          return;
+        }
+        let frames = 0;
+        const start = performance.now();
+        function step(now) {
+          frames += 1;
+          const elapsed = now - start;
+          if (elapsed < 700) {
+            requestAnimationFrame(step);
+            return;
+          }
+          const fps = (frames * 1000) / elapsed;
+          if (fps < 36) {
+            slowWindows += 1;
+            if (slowWindows >= 2) {
+              applyRuntimePerformance('auto', 'lite', false);
+              return;
+            }
+            sampleWindow();
+          } else {
+            slowWindows = 0;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      sampleWindow();
+    }, 1800);
+  }
+
   /* ------------------------------------------------------------------------
      9. Boot Sequence
      ------------------------------------------------------------------------ */
@@ -2007,4 +2247,5 @@
   setupArchiveInteractions();
   setupFooterStrip();
   setupModalsAndForms();
+  startPerfWatchdog();
 })();
